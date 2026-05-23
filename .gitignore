@@ -1,0 +1,26 @@
+# Oracle installers and binaries
+projects/cours/OracleTools/
+projects/cours/OracleTools.zip
+projects/cours/**/*.exe
+projects/cours/**/*.msi
+projects/cours/**/*.dmg
+
+# Node modules
+**/node_modules/
+
+# Logs
+*.log
+.omc/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/

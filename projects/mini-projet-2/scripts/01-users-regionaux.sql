@@ -1,0 +1,167 @@
+-- ============================================================
+-- SCRIPT 01 - CRÉATION DES UTILISATEURS RÉGIONAUX RH
+-- ============================================================
+-- HR_CENTRAL (PDB1, 200M) : consolidation centrale
+-- HR_AMER    (PDB1, 100M) : région Amériques, données complètes
+-- HR_EMEA    (PDB2, 100M) : région EMEA, données restreintes
+-- HR_APAC    (PDB3, 100M) : région APAC, données restreintes
+-- Exécution : SYSDBA depuis le CDB root
+-- Prérequis : Script 00 exécuté
+-- ============================================================
+
+
+-- ============================================================
+-- PDB1 — HR_CENTRAL (consolidation centrale)
+-- ============================================================
+ALTER SESSION SET CONTAINER = PDB1;
+
+BEGIN
+    EXECUTE IMMEDIATE 'DROP USER HR_CENTRAL CASCADE';
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE != -1918 THEN RAISE; END IF;
+END;
+/
+
+CREATE USER HR_CENTRAL
+    IDENTIFIED BY Welcome1
+    DEFAULT TABLESPACE USERS
+    TEMPORARY TABLESPACE TEMP
+    QUOTA 200M ON USERS;
+
+GRANT CREATE SESSION           TO HR_CENTRAL;
+GRANT CREATE TABLE             TO HR_CENTRAL;
+GRANT CREATE VIEW              TO HR_CENTRAL;
+GRANT CREATE MATERIALIZED VIEW TO HR_CENTRAL;
+GRANT CREATE DATABASE LINK     TO HR_CENTRAL;
+GRANT CREATE SYNONYM           TO HR_CENTRAL;
+GRANT CREATE JOB               TO HR_CENTRAL;
+
+GRANT SELECT ON HR.EMPLOYEES      TO HR_CENTRAL;
+GRANT SELECT ON HR.DEPARTMENTS    TO HR_CENTRAL;
+GRANT SELECT ON HR.LOCATIONS      TO HR_CENTRAL;
+GRANT SELECT ON HR.COUNTRIES      TO HR_CENTRAL;
+GRANT SELECT ON HR.REGIONS        TO HR_CENTRAL;
+GRANT SELECT ON HR.JOBS           TO HR_CENTRAL;
+GRANT SELECT ON HR.JOB_HISTORY    TO HR_CENTRAL;
+
+SELECT 'HR_CENTRAL créé dans PDB1' AS statut FROM DUAL;
+
+
+-- ============================================================
+-- PDB1 — HR_AMER (région Amériques, données complètes)
+-- ============================================================
+-- Salary inclus car PDB1 est la base centrale autorisée
+
+BEGIN
+    EXECUTE IMMEDIATE 'DROP USER HR_AMER CASCADE';
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE != -1918 THEN RAISE; END IF;
+END;
+/
+
+CREATE USER HR_AMER
+    IDENTIFIED BY Welcome1
+    DEFAULT TABLESPACE USERS
+    TEMPORARY TABLESPACE TEMP
+    QUOTA 100M ON USERS;
+
+GRANT CREATE SESSION           TO HR_AMER;
+GRANT CREATE TABLE             TO HR_AMER;
+GRANT CREATE VIEW              TO HR_AMER;
+GRANT CREATE MATERIALIZED VIEW TO HR_AMER;
+GRANT CREATE DATABASE LINK     TO HR_AMER;
+GRANT CREATE SYNONYM           TO HR_AMER;
+GRANT CREATE JOB               TO HR_AMER;
+
+GRANT SELECT ON HR.EMPLOYEES      TO HR_AMER;
+GRANT SELECT ON HR.DEPARTMENTS    TO HR_AMER;
+GRANT SELECT ON HR.LOCATIONS      TO HR_AMER;
+GRANT SELECT ON HR.COUNTRIES      TO HR_AMER;
+GRANT SELECT ON HR.REGIONS        TO HR_AMER;
+GRANT SELECT ON HR.JOBS           TO HR_AMER;
+
+SELECT 'HR_AMER créé dans PDB1' AS statut FROM DUAL;
+
+
+-- ============================================================
+-- PDB2 — HR_EMEA (EMEA, données restreintes, sans salary)
+-- ============================================================
+ALTER SESSION SET CONTAINER = PDB2;
+
+BEGIN
+    EXECUTE IMMEDIATE 'DROP USER HR_EMEA CASCADE';
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE != -1918 THEN RAISE; END IF;
+END;
+/
+
+CREATE USER HR_EMEA
+    IDENTIFIED BY Welcome1
+    DEFAULT TABLESPACE USERS
+    TEMPORARY TABLESPACE TEMP
+    QUOTA 100M ON USERS;
+
+GRANT CREATE SESSION           TO HR_EMEA;
+GRANT CREATE TABLE             TO HR_EMEA;
+GRANT CREATE VIEW              TO HR_EMEA;
+GRANT CREATE MATERIALIZED VIEW TO HR_EMEA;
+GRANT CREATE DATABASE LINK     TO HR_EMEA;
+GRANT CREATE SYNONYM           TO HR_EMEA;
+GRANT CREATE JOB               TO HR_EMEA;
+
+SELECT 'HR_EMEA créé dans PDB2' AS statut FROM DUAL;
+
+
+-- ============================================================
+-- PDB3 — HR_APAC (APAC, données restreintes, sans salary)
+-- ============================================================
+ALTER SESSION SET CONTAINER = PDB3;
+
+BEGIN
+    EXECUTE IMMEDIATE 'DROP USER HR_APAC CASCADE';
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE != -1918 THEN RAISE; END IF;
+END;
+/
+
+CREATE USER HR_APAC
+    IDENTIFIED BY Welcome1
+    DEFAULT TABLESPACE USERS
+    TEMPORARY TABLESPACE TEMP
+    QUOTA 100M ON USERS;
+
+GRANT CREATE SESSION           TO HR_APAC;
+GRANT CREATE TABLE             TO HR_APAC;
+GRANT CREATE VIEW              TO HR_APAC;
+GRANT CREATE MATERIALIZED VIEW TO HR_APAC;
+GRANT CREATE DATABASE LINK     TO HR_APAC;
+GRANT CREATE SYNONYM           TO HR_APAC;
+GRANT CREATE JOB               TO HR_APAC;
+
+SELECT 'HR_APAC créé dans PDB3' AS statut FROM DUAL;
+
+
+-- ============================================================
+-- Vérification globale
+-- ============================================================
+ALTER SESSION SET CONTAINER = PDB1;
+SELECT USERNAME, CREATED, DEFAULT_TABLESPACE
+FROM DBA_USERS
+WHERE USERNAME IN ('HR_RO', 'HR_CENTRAL', 'HR_AMER')
+ORDER BY USERNAME;
+
+ALTER SESSION SET CONTAINER = PDB2;
+SELECT USERNAME, CREATED, DEFAULT_TABLESPACE
+FROM DBA_USERS
+WHERE USERNAME = 'HR_EMEA';
+
+ALTER SESSION SET CONTAINER = PDB3;
+SELECT USERNAME, CREATED, DEFAULT_TABLESPACE
+FROM DBA_USERS
+WHERE USERNAME = 'HR_APAC';
+
+COMMIT;

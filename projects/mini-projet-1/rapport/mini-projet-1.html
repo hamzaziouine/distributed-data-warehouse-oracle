@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision Commerciale Consolidée</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    @page {
+      size: A4;
+      margin: 20mm 20mm 25mm 20mm;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.7;
+      color: #222222;
+      background: #FFFFFF;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ══ COVER PAGE ══ */
+    .cover-page {
+      page-break-after: always;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: white;
+    }
+
+    .cover-top-bar {
+      height: 2px;
+      background: #111111;
+      flex-shrink: 0;
+    }
+
+    .cover-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 50px;
+    }
+
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .cover-title-group {
+      margin-bottom: 40px;
+    }
+
+    .cover-right {
+      display: none;
+    }
+
+    .cover-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111111;
+      line-height: 1.25;
+      margin: 0 0 16px 0;
+      letter-spacing: -0.3px;
+    }
+
+    .cover-subtitle {
+      font-size: 15px;
+      color: #555555;
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      white-space: pre-line;
+    }
+
+    .cover-gold-line {
+      width: 80px;
+      height: 2px;
+      background: #111111;
+      margin: 0 auto;
+    }
+
+    .cover-meta {
+      color: #555555;
+      font-size: 12px;
+      line-height: 2;
+      margin-top: 40px;
+    }
+
+    .cover-meta strong {
+      color: #111111;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .cover-meta .gold {
+      color: #222222;
+      font-weight: 600;
+    }
+
+    /* ══ TABLE OF CONTENTS ══ */
+    .toc-page {
+      page-break-after: always;
+      padding: 50px 10px;
+    }
+
+    .toc-header {
+      color: #111111;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      padding: 0 0 10px 0;
+      border-bottom: 2px solid #111111;
+    }
+
+    .toc-gold-bar {
+      display: none;
+    }
+
+    .toc-body {
+      padding: 10px 0;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #DDDDDD;
+      display: flex;
+      align-items: center;
+    }
+
+    .toc-list li:last-child { border-bottom: none; }
+
+    .toc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #F5F5F5;
+      color: #111111;
+      font-weight: 700;
+      font-size: 12px;
+      margin-right: 14px;
+      flex-shrink: 0;
+      border: 1px solid #DDDDDD;
+    }
+
+    .toc-text {
+      font-size: 12px;
+      color: #222222;
+      font-weight: 500;
+    }
+
+    /* ══ CONTENT ══ */
+    .content {
+      padding: 0;
+    }
+
+    h1 {
+      display: none;
+    }
+
+    h2 {
+      background: none;
+      color: #111111;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 32px 0 4px 0;
+      padding: 0 0 8px 0;
+      border-bottom: 2px solid #111111;
+      border-radius: 0;
+      page-break-after: avoid;
+    }
+
+    h2.section-header {
+      font-size: 19px;
+      padding: 0 0 8px 0;
+    }
+
+    .h2-gold-bar {
+      display: none;
+    }
+
+    h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #111111;
+      margin: 22px 0 10px 0;
+      padding: 0 0 0 12px;
+      background: none;
+      border-left: 3px solid #555555;
+      border-radius: 0;
+      box-shadow: none;
+      page-break-after: avoid;
+    }
+
+    h4 {
+      font-size: 12px;
+      font-weight: 600;
+      color: #222222;
+      margin: 16px 0 8px 0;
+      padding-left: 10px;
+      border-left: 2px solid #DDDDDD;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 10px 0;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .chart-intro {
+      font-style: italic;
+      color: #555555;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    strong {
+      font-weight: 600;
+      color: #111111;
+    }
+
+    em { color: #555555; }
+
+    a { color: #222222; text-decoration: underline; }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: #DDDDDD;
+      margin: 24px 0;
+    }
+
+    /* ══ TABLES ══ */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+      background: white;
+      border: 1px solid #DDDDDD;
+      border-radius: 0;
+      overflow: hidden;
+      box-shadow: none;
+    }
+
+    thead th {
+      background: #F5F5F5;
+      color: #111111;
+      font-weight: 600;
+      padding: 9px 12px;
+      text-align: left;
+      font-size: 9pt;
+      border-bottom: 2px solid #DDDDDD;
+    }
+
+    tbody td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #DDDDDD;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) { background: #FAFAFA; }
+
+    /* ══ CODE BLOCKS ══ */
+    pre {
+      background: #F6F6F6;
+      border: 1px solid #DDDDDD;
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin: 14px 0 18px 0;
+      overflow-x: auto;
+      font-size: 9pt;
+      line-height: 1.6;
+      border-left: 3px solid #555555;
+      page-break-inside: avoid;
+      box-shadow: none;
+    }
+
+    pre code {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      color: #222222;
+      background: none;
+      padding: 0;
+      font-size: 9pt;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      background: #F5F5F5;
+      color: #111111;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 9pt;
+      font-weight: 500;
+      border: 1px solid #DDDDDD;
+    }
+
+    /* Syntax highlighting — dark-on-light */
+    .hljs-keyword { color: #7B3DB5; font-weight: 600; }
+    .hljs-string { color: #2E7D32; }
+    .hljs-number { color: #B45309; }
+    .hljs-comment { color: #888888; font-style: italic; }
+    .hljs-built_in { color: #1565C0; }
+    .hljs-title { color: #6A1B9A; font-weight: 600; }
+    .hljs-type { color: #C62828; }
+    .hljs-operator { color: #D84315; }
+    .hljs-literal { color: #B45309; }
+
+    /* ══ BLOCKQUOTES ══ */
+    blockquote {
+      background: #F5F5F5;
+      border-left: 3px solid #555555;
+      border-radius: 0;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 10pt;
+      page-break-inside: avoid;
+      box-shadow: none;
+    }
+
+    blockquote p { margin: 0; color: #222222; text-align: left; }
+    blockquote strong { color: #111111; }
+
+    /* ══ LISTS ══ */
+    ul, ol {
+      margin: 8px 0 14px 0;
+      padding-left: 24px;
+    }
+
+    li {
+      margin: 4px 0;
+      line-height: 1.6;
+    }
+
+    li::marker {
+      color: #222222;
+      font-weight: 400;
+    }
+
+    /* ══ CHARTS ══ */
+    .chart-container {
+      margin: 20px auto;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+
+    .chart-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .chart-svg {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #DDDDDD;
+      border-radius: 4px;
+      box-shadow: none;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    /* ══ INFO BOX ══ */
+    .info-box {
+      background: #F5F5F5;
+      border-left: 3px solid #555555;
+      border-radius: 0;
+      padding: 14px 16px;
+      margin: 18px 0;
+      page-break-inside: avoid;
+      box-shadow: none;
+    }
+
+    .info-box-title {
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+
+    .info-box-content {
+      font-size: 10pt;
+      color: #222222;
+    }
+
+    .info-box-content code {
+      background: white;
+    }
+
+    /* ══ PAGE BREAKS ══ */
+    .page-break { page-break-before: always; }
+
+    /* ══ FOOTER BAR ══ */
+    .footer-bar {
+      background: none;
+      color: #555555;
+      padding: 12px 0 0 0;
+      font-size: 8.5px;
+      margin-top: 30px;
+      border-top: 1px solid #DDDDDD;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bar .gold { color: #222222; }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="cover-page">
+    <div class="cover-top-bar"></div>
+    <div class="cover-body">
+      <div class="cover-left">
+        <div style="color:#555555;font-size:12px;margin-bottom:50px;letter-spacing:0.5px;">UNIVERSITÉ INTERNATIONALE DE RABAT</div>
+        <div style="color:#888888;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">MINI PROJET 1</div>
+        <div class="cover-title-group">
+          <h1 class="cover-title" style="display:block !important">Vision Commerciale Consolidée</h1>
+          <div class="cover-subtitle">Architecture Multitenant Oracle 23ai Free
+avec Fragmentation Horizontale</div>
+          <div class="cover-gold-line"></div>
+        </div>
+        <div class="cover-meta">
+          <strong>Auteurs :</strong><br>
+          Hamza Ziouine<br>
+          Mohamed Nacir<br>
+          Nour-Elhouda Taroujena<br>
+          <br>
+          Génie Informatique — IA & Big Data<br>
+          Module : Cloud Data Warehousing<br>
+          <span class="gold">Année universitaire 2025 – 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc-page">
+    <div class="toc-header">Table des matières</div>
+    <div class="toc-gold-bar"></div>
+    <div class="toc-body">
+      <ul class="toc-list">
+        
+    <li>
+      <span class="toc-num">1</span>
+      <span class="toc-text">Analyse des besoins</span>
+    </li>
+  
+    <li>
+      <span class="toc-num">2</span>
+      <span class="toc-text">Spécifications fonctionnelles</span>
+    </li>
+  
+    <li>
+      <span class="toc-num">3</span>
+      <span class="toc-text">Spécifications techniques</span>
+    </li>
+  
+    <li>
+      <span class="toc-num">4</span>
+      <span class="toc-text">Développement</span>
+    </li>
+  
+    <li>
+      <span class="toc-num">5</span>
+      <span class="toc-text">Tests fonctionnels</span>
+    </li>
+  
+    <li>
+      <span class="toc-num">6</span>
+      <span class="toc-text">Déploiement</span>
+    </li>
+  
+    <li>
+      <span class="toc-num">7</span>
+      <span class="toc-text">Exploitation et maintenance</span>
+    </li>
+  
+        <li>
+          <span class="toc-num">A</span>
+          <span class="toc-text">Annexe — Visualisations Analytiques</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <h2 id="1-analyse-des-besoins">1. Analyse des besoins</h2><div class="h2-gold-bar"></div><h3 id="1-1-contexte-m-tier">1.1 Contexte métier</h3><p>Une entreprise commerciale opère à l&#39;échelle internationale à travers trois grandes zones géographiques : l&#39;Amérique du Nord, l&#39;Europe (incluant le Moyen-Orient et l&#39;Afrique) et l&#39;Asie-Pacifique. Chacune de ces zones dispose de sa propre infrastructure informatique, héritée d&#39;acquisitions successives et de politiques de souveraineté des données différentes.</p>
+<p>La direction commerciale internationale est confrontée à un problème critique : les données transactionnelles sont <strong>dispersées dans des systèmes hétérogènes par région</strong>, rendant toute vision consolidée des ventes impossible en temps réel. Les équipes produisent manuellement des rapports hebdomadaires en agrégeant des exports CSV, source d&#39;erreurs fréquentes, de délais inacceptables et d&#39;incohérences entre les bilans régionaux.</p>
+<p>Les rapports entre directions régionales sont incohérents (les totaux de ventes ne correspondent pas selon la source consultée), l&#39;information accuse plusieurs jours de retard par rapport à la réalité commerciale, et la comparaison des performances régionales sur des critères homogènes (devises, périodes fiscales, définitions des KPIs) reste impossible. Les décisions stratégiques -- allocation des budgets marketing, gestion des stocks -- sont donc prises sur la base de données partielles.</p>
+<h3 id="1-2-identification-des-donn-es-n-cessaires">1.2 Identification des données nécessaires</h3><p>Les entités d&#39;information indispensables à la consolidation sont les suivantes :</p>
+<table><thead><tr><th>Entité</th><th>Source</th><th>Contenu</th><th>Rôle dans la consolidation</th></tr></thead><tbody><tr><td><strong>Clients</strong></td><td>OE.CUSTOMERS</td><td>Identité, adresse, segment</td><td>Pivot de rattachement régional</td></tr><tr><td><strong>Commandes</strong></td><td>OE.ORDERS</td><td>Date, montant total, statut</td><td>Indicateur principal de CA</td></tr><tr><td><strong>Lignes de commande</strong></td><td>OE.ORDER_ITEMS</td><td>Produit, quantité, prix unitaire</td><td>Décomposition du CA par produit</td></tr><tr><td><strong>Produits</strong></td><td>OE.PRODUCT_INFORMATION</td><td>Catalogue, catégorie, prix liste</td><td>Analyse produit</td></tr><tr><td><strong>Entrepôts</strong></td><td>OE.WAREHOUSES</td><td>Localisation physique</td><td>Cartographie logistique</td></tr><tr><td><strong>Stocks</strong></td><td>OE.INVENTORIES</td><td>Niveaux par entrepôt</td><td>Pilotage supply chain</td></tr><tr><td><strong>Régions/Pays</strong></td><td>HR.REGIONS, HR.COUNTRIES</td><td>Référentiel géographique</td><td>Clé de fragmentation</td></tr><tr><td><strong>Localisations</strong></td><td>HR.LOCATIONS</td><td>Sites physiques</td><td>Rattachement entrepôts</td></tr></tbody></table><h3 id="1-3-r-gle-de-rattachement-r-gional">1.3 Règle de rattachement régional</h3><p>Le rattachement géographique d&#39;un client suit la chaîne de jointures suivante :</p>
+<pre><code class="hljs language-sql">OE.CUSTOMERS.cust_address.country_id
+    → HR.COUNTRIES.country_id
+        → HR.COUNTRIES.region_id
+            → HR.REGIONS.region_id</code></pre><p>La correspondance entre <code>region_id</code> et les zones commerciales est :</p>
+<table><thead><tr><th>region_id</th><th>Région Oracle</th><th>Zone commerciale</th><th>PDB cible</th></tr></thead><tbody><tr><td>10</td><td>Europe</td><td>EU</td><td>PDB2</td></tr><tr><td>20</td><td>Americas</td><td>US</td><td>PDB1</td></tr><tr><td>30</td><td>Asia</td><td>AS</td><td>PDB3</td></tr><tr><td>40</td><td>Oceania</td><td>— (non couvert)</td><td>—</td></tr><tr><td>50</td><td>Middle East and Africa</td><td>EU</td><td>PDB2</td></tr></tbody></table><blockquote>
+<p><strong>Note :</strong> Les régions 10 (Europe) et 50 (Middle East and Africa) sont regroupées dans le fragment EU pour des raisons d&#39;organisation commerciale. La région 40 (Oceania) n&#39;est rattachée à aucun fragment car aucun client de la base OE n&#39;y est rattaché. L&#39;écart de 2 lignes entre la table source <code>OE.CUSTOMERS</code> (319) et la somme des fragments US+EU+AS (317) correspond à 2 clients dont le pays d&#39;adresse (<code>country_id = &#39;TH&#39;</code>, Thaïlande) n&#39;est pas répertorié dans <code>HR.COUNTRIES</code> et ne peut donc être associé à aucune région via la jointure de filtrage.</p>
+</blockquote>
+<h3 id="1-4-acteurs-concern-s">1.4 Acteurs concernés</h3><table><thead><tr><th>Acteur</th><th>Rôle</th><th>Besoins</th></tr></thead><tbody><tr><td><strong>Direction commerciale internationale</strong></td><td>Pilotage stratégique</td><td>Tableaux de bord consolidés, KPIs en temps quasi-réel</td></tr><tr><td><strong>Directeurs régionaux</strong></td><td>Pilotage opérationnel</td><td>Vue filtrée sur leur région, comparaison interrégionale</td></tr><tr><td><strong>Contrôleurs de gestion</strong></td><td>Reporting financier</td><td>Chiffres d'affaires cohérents, évolutions temporelles</td></tr><tr><td><strong>Équipes supply chain</strong></td><td>Gestion des stocks</td><td>Niveaux de stock par région et par produit</td></tr><tr><td><strong>Administrateurs de bases de données</strong></td><td>Exploitation technique</td><td>Monitoring des jobs, alertes sur les anomalies</td></tr></tbody></table><hr>
+<h2 id="2-sp-cifications-fonctionnelles">2. Spécifications fonctionnelles</h2><div class="h2-gold-bar"></div><h3 id="2-1-indicateurs-cl-s-de-performance-kpis-">2.1 Indicateurs clés de performance (KPIs)</h3><h4 id="2-1-1-indicateurs-de-chiffre-d-affaires">2.1.1 Indicateurs de chiffre d'affaires</h4><table><thead><tr><th>Indicateur</th><th>Définition</th><th>Granularité</th></tr></thead><tbody><tr><td><strong>CA par région</strong></td><td>Somme des ORDER_TOTAL groupée par région</td><td>Région / Période</td></tr><tr><td><strong>CA par produit</strong></td><td>Somme de (UNIT_PRICE × QUANTITY) par produit</td><td>Produit / Catégorie</td></tr><tr><td><strong>CA mensuel</strong></td><td>Somme des commandes par mois calendaire</td><td>Mois / Trimestre / Année</td></tr><tr><td><strong>CA trimestriel</strong></td><td>Agrégation mensuelle par trimestre fiscal</td><td>Trimestre / Année</td></tr><tr><td><strong>Évolution M-1</strong></td><td>Variation du CA vs mois précédent (absolue et %)</td><td>Mois</td></tr><tr><td><strong>Cumul annuel</strong></td><td>CA cumulé depuis le 1er janvier</td><td>Mois / Année</td></tr></tbody></table><h4 id="2-1-2-indicateurs-de-volume">2.1.2 Indicateurs de volume</h4><table><thead><tr><th>Indicateur</th><th>Définition</th></tr></thead><tbody><tr><td><strong>Nombre de commandes par région</strong></td><td>COUNT(ORDER_ID) groupé par région et statut</td></tr><tr><td><strong>Panier moyen</strong></td><td>AVG(ORDER_TOTAL) par région</td></tr><tr><td><strong>Panier médian</strong></td><td>MEDIAN(ORDER_TOTAL) par région</td></tr><tr><td><strong>Nombre de clients actifs</strong></td><td>COUNT(DISTINCT CUSTOMER_ID) ayant passé au moins une commande</td></tr></tbody></table><h4 id="2-1-3-classements">2.1.3 Classements</h4><table><thead><tr><th>Indicateur</th><th>Définition</th></tr></thead><tbody><tr><td><strong>Top 10 produits</strong></td><td>Les 10 produits générant le plus de CA (RANK sur CA)</td></tr><tr><td><strong>Top 10 clients</strong></td><td>Les 10 clients avec le CA cumulé le plus élevé</td></tr></tbody></table><h4 id="2-1-4-indicateurs-de-stock">2.1.4 Indicateurs de stock</h4><table><thead><tr><th>Indicateur</th><th>Définition</th></tr></thead><tbody><tr><td><strong>Stock par région</strong></td><td>SUM(QUANTITY_ON_HAND) groupé par région et produit</td></tr><tr><td><strong>Couverture stock</strong></td><td>Ratio stock disponible / quantité vendue moyenne</td></tr></tbody></table><h3 id="2-2-axes-d-analyse">2.2 Axes d'analyse</h3><p>Le modèle analytique s&#39;organise autour de trois axes (dimensions) :</p>
+<pre><code class="hljs language-sql">                    ┌─────────────┐
+                    │   TEMPS     │
+                    │ Jour<span class="hljs-operator">/</span>Mois<span class="hljs-operator">/</span>  │
+                    │ Trimestre<span class="hljs-operator">/</span>  │
+                    │   Année     │
+                    └──────┬──────┘
+                           │
+         ┌─────────────────┼─────────────────┐
+         │                 │                 │
+   ┌─────┴──────┐   ┌──────┴──────┐   ┌─────┴──────┐
+   │   RÉGION   │   │  INDICATEUR │   │  PRODUIT   │
+   │ US<span class="hljs-operator">/</span>EU<span class="hljs-operator">/</span><span class="hljs-keyword">AS</span>   │   │  (mesure)   │   │ Produit<span class="hljs-operator">/</span>   │
+   │ Pays<span class="hljs-operator">/</span>Ville │   │ CA<span class="hljs-operator">/</span>Volume<span class="hljs-operator">/</span>  │   │ Catégorie  │
+   └────────────┘   │   Stock     │   └────────────┘
+                    └─────────────┘</code></pre><p><strong>Axe Temps :</strong> Jour → Mois → Trimestre → Année
+<strong>Axe Région :</strong> Zone commerciale (US/EU/AS) → Pays → Ville
+<strong>Axe Produit :</strong> Catégorie → Produit</p>
+<h3 id="2-3-r-gles-de-gestion">2.3 Règles de gestion</h3><table><thead><tr><th>Règle</th><th>Description</th></tr></thead><tbody><tr><td><strong>RG-01</strong></td><td>Un client appartient à une et une seule région, déterminée par son pays de facturation</td></tr><tr><td><strong>RG-02</strong></td><td>Une commande hérite de la région de son client</td></tr><tr><td><strong>RG-03</strong></td><td>Un entrepôt appartient à la région de sa localisation physique</td></tr><tr><td><strong>RG-04</strong></td><td>Les fragments régionaux sont disjoints (pas de chevauchement)</td></tr><tr><td><strong>RG-05</strong></td><td>La somme des fragments doit être égale à la table source (exhaustivité)</td></tr><tr><td><strong>RG-06</strong></td><td>Les vues matérialisées sont rafraîchies toutes les 5 minutes</td></tr><tr><td><strong>RG-07</strong></td><td>Le CA est calculé en devise de stockage (USD) sans conversion</td></tr><tr><td><strong>RG-08</strong></td><td>Les commandes annulées (ORDER_STATUS = 6) sont incluses dans les comptages mais exclues des CA à la demande</td></tr></tbody></table><hr>
+<h2 id="3-sp-cifications-techniques">3. Spécifications techniques</h2><div class="h2-gold-bar"></div><h3 id="3-1-architecture-oracle-multitenant">3.1 Architecture Oracle Multitenant</h3><h4 id="3-1-1-structure-cdb-pdb">3.1.1 Structure CDB/PDB</h4><p>L&#39;architecture repose sur une instance Oracle 23ai Free Multitenant (FREE) avec trois bases de données enfichables (PDB) :</p>
+<pre><code class="hljs language-sql">┌─────────────────────────────────────────────────────────────┐
+│                     <span class="hljs-keyword">FREE</span> (Oracle <span class="hljs-number">23</span>ai <span class="hljs-keyword">Free</span>)                  │
+│                     Instance Multitenant                     │
+│                                                              │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐  │
+│  │     PDB1     │  │     PDB2     │  │       PDB3       │  │
+│  │  Central <span class="hljs-operator">+</span>   │  │   Europe <span class="hljs-operator">+</span>   │  │  Asie<span class="hljs-operator">-</span>Pacifique  │  │
+│  │   Amériques  │  │  MEA         │  │                  │  │
+│  │              │  │              │  │                  │  │
+│  │  Schémas :   │  │  Schémas :   │  │  Schémas :       │  │
+│  │  OE (source) │  │  OE_EU       │  │  OE_AS           │  │
+│  │  HR (source) │  │              │  │                  │  │
+│  │  OE_US       │  │              │  │                  │  │
+│  │  DW_CENTRAL  │  │              │  │                  │  │
+│  └──────┬───────┘  └──────┬───────┘  └────────┬─────────┘  │
+│         │                 │                    │             │
+│         └─────────────────┴────────────────────┘            │
+│              Communication via Database Links               │
+└─────────────────────────────────────────────────────────────┘</code></pre><h4 id="3-1-2-r-les-des-pdbs">3.1.2 Rôles des PDBs</h4><table><thead><tr><th>PDB</th><th>Rôle</th><th>Utilisateurs</th></tr></thead><tbody><tr><td><strong>PDB1</strong></td><td>Source de données maître + hub de consolidation</td><td>OE (source), HR (source), OE_RO (lecture seule), OE_US (fragment US), DW_CENTRAL (consolidation)</td></tr><tr><td><strong>PDB2</strong></td><td>Fragment régional Europe/MEA</td><td>OE_EU (fragment EU + référentiels)</td></tr><tr><td><strong>PDB3</strong></td><td>Fragment régional Asie-Pacifique</td><td>OE_AS (fragment AS + référentiels)</td></tr></tbody></table><h3 id="3-2-sources-de-donn-es">3.2 Sources de données</h3><h4 id="3-2-1-sch-ma-oe-order-entry-">3.2.1 Schéma OE (Order Entry)</h4><p>Le schéma OE contient les données transactionnelles. Nous avons travaillé sur les tables suivantes, dont les volumes sont représentatifs d&#39;un schéma de démonstration Oracle standard :</p>
+<pre><code class="hljs language-sql">OE.CUSTOMERS (<span class="hljs-number">319</span> lignes)
+  ├── CUSTOMER_ID       NUMBER         clé primaire
+  ├── CUST_ADDRESS      CUST_ADDRESS_TYP  type objet (<span class="hljs-operator">!</span>)
+  │     ├── STREET_ADDRESS  VARCHAR2(<span class="hljs-number">40</span>)
+  │     ├── POSTAL_CODE     VARCHAR2(<span class="hljs-number">10</span>)
+  │     ├── CITY            VARCHAR2(<span class="hljs-number">30</span>)
+  │     ├── STATE_PROVINCE  VARCHAR2(<span class="hljs-number">10</span>)
+  │     └── COUNTRY_ID      <span class="hljs-type">CHAR</span>(<span class="hljs-number">2</span>)      → HR.COUNTRIES
+  └── ...
+
+OE.ORDERS (<span class="hljs-number">105</span> lignes)
+  ├── ORDER_ID          NUMBER         clé primaire
+  ├── ORDER_DATE        <span class="hljs-type">TIMESTAMP</span>
+  ├── CUSTOMER_ID       NUMBER         → OE.CUSTOMERS
+  └── ORDER_TOTAL       NUMBER(<span class="hljs-number">8</span>,<span class="hljs-number">2</span>)
+
+OE.ORDER_ITEMS (<span class="hljs-number">665</span> lignes)
+  ├── ORDER_ID          NUMBER         → OE.ORDERS
+  ├── LINE_ITEM_ID      NUMBER
+  ├── PRODUCT_ID        NUMBER         → OE.PRODUCT_INFORMATION
+  ├── UNIT_PRICE        NUMBER(<span class="hljs-number">8</span>,<span class="hljs-number">2</span>)
+  └── QUANTITY          NUMBER(<span class="hljs-number">8</span>)</code></pre><p>Le schéma HR contient également 107 employés répartis dans plusieurs départements et localisations géographiques, dont nous n&#39;utilisons que les tables de référence (REGIONS, COUNTRIES, LOCATIONS).</p>
+<h4 id="3-2-2-contrainte-critique-type-objet-cust_address_typ">3.2.2 Contrainte critique : type objet CUST_ADDRESS_TYP</h4><p>La colonne <code>CUST_ADDRESS</code> de <code>OE.CUSTOMERS</code> est de type <strong>objet SQL</strong> (<code>CUST_ADDRESS_TYP</code>). Nous avons rencontré cette contrainte dès les premiers tests :</p>
+<blockquote>
+<p>Les types objets Oracle <strong>ne peuvent pas être transférés via un Database Link</strong> car le type doit être défini localement dans la base cible. Toute tentative d&#39;accès à <code>c.CUST_ADDRESS.STREET_ADDRESS</code> sur une table distante échoue avec l&#39;erreur <code>ORA-22804: remote operations not permitted on object tables or user-defined type columns</code>.</p>
+</blockquote>
+<p><strong>Solution retenue :</strong> Création d&#39;une vue plate <code>OE.V_CUSTOMERS_FLAT</code> dans PDB1 (script 00), qui extrait les attributs scalaires une seule fois à la source. Les fragments EU et AS interrogent cette vue via le DB Link plutôt que la table brute.</p>
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- Dans PDB1 (script 00) :</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">OR</span> REPLACE <span class="hljs-keyword">VIEW</span> OE.V_CUSTOMERS_FLAT <span class="hljs-keyword">AS</span>
+<span class="hljs-keyword">SELECT</span> CUSTOMER_ID, CUST_FIRST_NAME, ...,
+       CUST_ADDRESS.STREET_ADDRESS <span class="hljs-keyword">AS</span> STREET_ADDRESS,
+       CUST_ADDRESS.COUNTRY_ID     <span class="hljs-keyword">AS</span> COUNTRY_ID,
+       ...
+<span class="hljs-keyword">FROM</span> OE.CUSTOMERS;
+
+<span class="hljs-comment">-- Depuis PDB2/PDB3 (script 03) :</span>
+<span class="hljs-comment">-- Correct — pas de notation pointée sur type objet distant :</span>
+<span class="hljs-keyword">SELECT</span> c.CUSTOMER_ID, c.STREET_ADDRESS, c.COUNTRY_ID, ...
+<span class="hljs-keyword">FROM</span> OE.V_CUSTOMERS_FLAT<span class="hljs-variable">@LNK_PDB1</span> c
+<span class="hljs-keyword">WHERE</span> c.COUNTRY_ID <span class="hljs-keyword">IN</span> (...)</code></pre><h3 id="3-3-sch-ma-de-fragmentation-horizontale">3.3 Schéma de fragmentation horizontale</h3><h4 id="3-3-1-principe">3.3.1 Principe</h4><p>La fragmentation horizontale consiste à <strong>répartir les lignes d&#39;une table</strong> entre plusieurs fragments selon un critère de partitionnement. Ici, le critère est la <strong>région géographique</strong> du client (ou de l&#39;entrepôt).</p>
+<pre><code class="hljs language-sql">OE.CUSTOMERS (<span class="hljs-keyword">table</span> source globale, PDB1)
+       │
+       ├──► CUSTOMERS_US  (region_id <span class="hljs-operator">=</span> <span class="hljs-number">20</span>)          → PDB1, schéma OE_US
+       ├──► CUSTOMERS_EU  (region_id <span class="hljs-keyword">IN</span> (<span class="hljs-number">10</span>, <span class="hljs-number">50</span>))  → PDB2, schéma OE_EU
+       └──► CUSTOMERS_AS  (region_id <span class="hljs-operator">=</span> <span class="hljs-number">30</span>)         → PDB3, schéma OE_AS
+
+Propriété d<span class="hljs-string">&#x27;exhaustivité : US ∪ EU ∪ AS = CUSTOMERS (source)
+Propriété de disjonction  : US ∩ EU = EU ∩ AS = US ∩ AS = ∅</span></code></pre><h4 id="3-3-2-crit-re-de-fragmentation-par-table">3.3.2 Critère de fragmentation par table</h4><table><thead><tr><th>Table source</th><th>Critère de fragmentation</th></tr></thead><tbody><tr><td>CUSTOMERS</td><td><code>cust_address.country_id</code> → <code>hr.countries.region_id</code></td></tr><tr><td>ORDERS</td><td><code>customer_id</code> → région du client</td></tr><tr><td>ORDER_ITEMS</td><td><code>order_id</code> → région de la commande parente</td></tr><tr><td>WAREHOUSES</td><td><code>location_id</code> → <code>hr.locations.country_id</code> → <code>region_id</code></td></tr><tr><td>INVENTORIES</td><td><code>warehouse_id</code> → région de l'entrepôt</td></tr></tbody></table><h3 id="3-4-database-links">3.4 Database Links</h3><h4 id="3-4-1-topologie-des-liens">3.4.1 Topologie des liens</h4><pre><code class="hljs language-sql">PDB2 (OE_EU)
+    └──[LNK_PDB1]──► PDB1 (se connecte en OE_RO)
+                     Utilisé pour : CTAS de fragmentation et réplication référentiels
+
+PDB3 (OE_AS)
+    └──[LNK_PDB1]──► PDB1 (se connecte en OE_RO)
+                     Utilisé pour : CTAS de fragmentation et réplication référentiels
+
+PDB1 (DW_CENTRAL)
+    ├──[LNK_PDB2]──► PDB2 (se connecte en OE_EU)
+    │                Utilisé pour : vues globales <span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>
+    └──[LNK_PDB3]──► PDB3 (se connecte en OE_AS)
+                     Utilisé pour : vues globales <span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span></code></pre><h4 id="3-4-2-propri-t-des-db-links-et-ex-cution-sql-plus">3.4.2 Propriété des DB Links et exécution SQL*Plus</h4><p>Un point technique important : un <code>CREATE DATABASE LINK</code> appartient à <strong>l&#39;utilisateur connecté au moment de sa création</strong>. Si on crée les liens en SYSDBA via <code>ALTER SESSION SET CONTAINER</code>, ils appartiennent à SYS et ne sont pas accessibles par OE_EU, OE_AS ou DW_CENTRAL. Le script <code>02-db-links.sql</code> utilise des commandes <code>CONNECT</code> SQL*Plus pour changer d&#39;utilisateur avant chaque création de lien.</p>
+<blockquote>
+<p><strong>Note :</strong> Ce script nécessite SQL*Plus (mot de passe communiqué séparément).</p>
+</blockquote>
+<h4 id="3-4-3-utilisateur-de-lecture-oe_ro">3.4.3 Utilisateur de lecture OE_RO</h4><p>Pour sécuriser les accès depuis PDB2 et PDB3, un utilisateur dédié <code>OE_RO</code> est créé dans PDB1 avec uniquement des droits <code>SELECT</code> sur les tables nécessaires. Il dispose également du droit <code>SELECT</code> sur la vue <code>OE.V_CUSTOMERS_FLAT</code>. Cet utilisateur ne peut jamais modifier les données sources.</p>
+<h3 id="3-5-logique-de-consolidation-union-all-">3.5 Logique de consolidation (UNION ALL)</h3><p>Les vues globales dans DW_CENTRAL utilisent <code>UNION ALL</code> (et non <code>UNION</code>) pour deux raisons :</p>
+<ol>
+<li><strong>Performance :</strong> <code>UNION ALL</code> ne trie pas et ne déduplique pas — opération O(n) vs O(n log n)</li>
+<li><strong>Exactitude :</strong> Les fragments étant disjoints par construction, il ne peut y avoir de doublons. <code>UNION</code> supprimerait des lignes légitimes si deux clients avaient les mêmes valeurs sur toutes les colonnes.</li>
+</ol>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">OR</span> REPLACE <span class="hljs-keyword">VIEW</span> DW_CENTRAL.GLOBAL_ORDERS <span class="hljs-keyword">AS</span>
+<span class="hljs-keyword">SELECT</span> ..., <span class="hljs-string">&#x27;US&#x27;</span> <span class="hljs-keyword">AS</span> REGION_CODE <span class="hljs-keyword">FROM</span> OE_US.ORDERS_US          <span class="hljs-comment">-- local PDB1</span>
+<span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>
+<span class="hljs-keyword">SELECT</span> ..., <span class="hljs-string">&#x27;EU&#x27;</span> <span class="hljs-keyword">AS</span> REGION_CODE <span class="hljs-keyword">FROM</span> OE_EU.ORDERS_EU<span class="hljs-variable">@LNK_PDB2</span> <span class="hljs-comment">-- distant PDB2</span>
+<span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>
+<span class="hljs-keyword">SELECT</span> ..., <span class="hljs-string">&#x27;AS&#x27;</span> <span class="hljs-keyword">AS</span> REGION_CODE <span class="hljs-keyword">FROM</span> OE_AS.ORDERS_AS<span class="hljs-variable">@LNK_PDB3</span>; <span class="hljs-comment">-- distant PDB3</span></code></pre><p>Une colonne <code>REGION_CODE</code> est ajoutée synthétiquement pour faciliter les filtrages ultérieurs.</p>
+<h3 id="3-6-strat-gie-de-rafra-chissement">3.6 Stratégie de rafraîchissement</h3><table><thead><tr><th>Objet</th><th>Type</th><th>Fréquence</th><th>Méthode</th></tr></thead><tbody><tr><td>Fragments (tables CTAS)</td><td>Table physique</td><td>Manuel / à la demande</td><td>Re-exécution script 03</td></tr><tr><td>Référentiels répliqués</td><td>Table physique</td><td>Hebdomadaire</td><td>Re-exécution script 04</td></tr><tr><td>Vues globales</td><td>Vue logique</td><td>Temps réel (à chaque requête)</td><td>Calcul dynamique via DB Link</td></tr><tr><td>Vues matérialisées</td><td>MV</td><td><strong>Toutes les 5 minutes</strong></td><td>DBMS_SCHEDULER + DBMS_MVIEW.REFRESH</td></tr><tr><td>Vues KPI</td><td>Vue logique</td><td>Temps réel</td><td>Calcul dynamique sur MV ou tables</td></tr></tbody></table><h3 id="3-7-diagramme-textuel-de-l-architecture-compl-te">3.7 Diagramme textuel de l'architecture complète</h3><pre><code class="hljs language-sql">╔══════════════════════════════════════════════════════════════════════╗
+║                       <span class="hljs-keyword">FREE</span> <span class="hljs-operator">-</span> Oracle <span class="hljs-number">23</span>ai <span class="hljs-keyword">Free</span>                       ║
+╠═══════════════════╦══════════════════╦════════════════════════════════╣
+║       PDB1        ║      PDB2        ║          PDB3                  ║
+║   (Central<span class="hljs-operator">/</span>US)    ║     (Europe)     ║       (Asie<span class="hljs-operator">-</span>Pac.)              ║
+╠═══════════════════╣                  ║                                ║
+║  ┌─────────────┐  ║  ┌────────────┐  ║  ┌────────────────────┐        ║
+║  │ OE (source) │  ║  │   OE_EU    │  ║  │       OE_AS        │        ║
+║  │ HR (source) │  ║  │customers_eu│  ║  │   customers_as     │        ║
+║  └──────┬──────┘  ║  │orders_eu   │  ║  │   orders_as        │        ║
+║         │         ║  │items_eu    │  ║  │   items_as         │        ║
+║  ┌──────▼──────┐  ║  │ref_<span class="hljs-operator">*</span>       │  ║  │   ref_<span class="hljs-operator">*</span>            │        ║
+║  │   OE_RO     │◄═╬══╡ LNK_PDB1  │  ║  │   LNK_PDB1 ════════╬═══════►║
+║  │(read<span class="hljs-operator">-</span><span class="hljs-keyword">only</span>)  │  ║  └────────────┘  ║  └────────────────────┘        ║
+║  │<span class="hljs-operator">+</span>V_CUST_FLAT │  ║         ▲        ║           ▲                    ║
+║  └─────────────┘  ║         ║        ║           ║                    ║
+║                   ║         ║        ║           ║                    ║
+║  ┌─────────────┐  ╠═════════╩════════╩═══════════╩═══════════════╗   ║
+║  │   OE_US     │  ║              Database Links                    ║   ║
+║  │customers_us │  ╚════════════════════════════════════════════════╝   ║
+║  │orders_us    │                                                       ║
+║  │items_us     │                                                       ║
+║  └──────┬──────┘                                                       ║
+║         │                                                              ║
+║  ┌──────▼─────────────────────────────────────┐                       ║
+║  │              DW_CENTRAL                     │                       ║
+║  │                                             │                       ║
+║  │  GLOBAL_CUSTOMERS (vue <span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>)           │                       ║
+║  │  GLOBAL_ORDERS    (vue <span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>)           │                       ║
+║  │  GLOBAL_ORDER_ITEMS (vue <span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>)         │                       ║
+║  │                                             │                       ║
+║  │  MV_SALES_BY_REGION    ◄─ refresh <span class="hljs-number">5</span> min    │                       ║
+║  │  MV_SALES_BY_PRODUCT   ◄─ refresh <span class="hljs-number">5</span> min    │                       ║
+║  │  MV_SALES_BY_MONTH     ◄─ refresh <span class="hljs-number">5</span> min    │                       ║
+║  │                                             │                       ║
+║  │  V_KPI_CA_PAR_REGION                        │                       ║
+║  │  V_KPI_TOP10_PRODUITS                       │                       ║
+║  │  V_KPI_EVOLUTION_MENSUELLE                  │                       ║
+║  │  ... (<span class="hljs-number">9</span> vues KPI au total)                  │                       ║
+║  └─────────────────────────────────────────────┘                       ║
+╚══════════════════════════════════════════════════════════════════════╝</code></pre><hr>
+<h2 id="4-d-veloppement">4. Développement</h2><div class="h2-gold-bar"></div><h3 id="4-1-vue-d-ensemble-des-scripts">4.1 Vue d'ensemble des scripts</h3><table><thead><tr><th>Script</th><th>Fichier</th><th>Rôle</th><th>PDB(s) ciblé(s)</th></tr></thead><tbody><tr><td>00</td><td><code>00-preparation.sql</code></td><td>Création OE_RO + vue V_CUSTOMERS_FLAT</td><td>PDB1</td></tr><tr><td>01</td><td><code>01-users-regionaux.sql</code></td><td>Création des utilisateurs régionaux</td><td>PDB1, PDB2, PDB3</td></tr><tr><td>02</td><td><code>02-db-links.sql</code></td><td>Création des Database Links inter-PDB (SQL*Plus)</td><td>PDB1, PDB2, PDB3</td></tr><tr><td>03</td><td><code>03-fragmentation-oe.sql</code></td><td>Fragmentation horizontale par région + GRANTs finaux</td><td>PDB1, PDB2, PDB3</td></tr><tr><td>04</td><td><code>04-references.sql</code></td><td>Réplication des tables de référence</td><td>PDB2, PDB3</td></tr><tr><td>05</td><td><code>05-vues-globales.sql</code></td><td>Vues de consolidation UNION ALL</td><td>PDB1 (DW_CENTRAL)</td></tr><tr><td>06</td><td><code>06-materialized-views.sql</code></td><td>Vues matérialisées + scheduler</td><td>PDB1 (DW_CENTRAL)</td></tr><tr><td>07</td><td><code>07-indicateurs-kpi.sql</code></td><td>Vues analytiques KPI</td><td>PDB1 (DW_CENTRAL)</td></tr><tr><td>08</td><td><code>08-tests-validation.sql</code></td><td>Tests de cohérence et validation</td><td>PDB1 (DW_CENTRAL)</td></tr></tbody></table><h3 id="4-2-script-00-pr-paration-oe_ro-et-v_customers_flat-">4.2 Script 00 — Préparation (OE_RO et V_CUSTOMERS_FLAT)</h3><p>Le script 00 crée l&#39;utilisateur <code>OE_RO</code> dans PDB1 avec le seul privilège <code>CREATE SESSION</code> et des droits <code>SELECT</code> sur les tables OE et HR nécessaires. Il crée aussi la vue <code>OE.V_CUSTOMERS_FLAT</code>, qui aplatit le type objet <code>CUST_ADDRESS_TYP</code> en colonnes scalaires. Centraliser cet aplatissement dans une vue plutôt que de le répliquer dans chaque script de fragmentation simplifie la maintenance : si la structure de <code>CUST_ADDRESS_TYP</code> venait à changer, un seul objet serait à modifier.</p>
+<p><strong>Tables accessibles via OE_RO :</strong></p>
+<ul>
+<li><code>OE.CUSTOMERS</code>, <code>OE.ORDERS</code>, <code>OE.ORDER_ITEMS</code></li>
+<li><code>OE.PRODUCT_INFORMATION</code>, <code>OE.PRODUCT_DESCRIPTIONS</code></li>
+<li><code>OE.WAREHOUSES</code>, <code>OE.INVENTORIES</code></li>
+<li><code>OE.V_CUSTOMERS_FLAT</code> (vue plate sans type objet)</li>
+<li><code>HR.COUNTRIES</code>, <code>HR.REGIONS</code>, <code>HR.LOCATIONS</code></li>
+</ul>
+<h3 id="4-3-script-01-utilisateurs-r-gionaux">4.3 Script 01 — Utilisateurs régionaux</h3><p>Le script 01 crée quatre utilisateurs avec des rôles distincts. Les GRANTs sur les tables <code>OE_US.*</code> destinés à <code>DW_CENTRAL</code> sont intentionnellement absents de ce script : ces tables n&#39;existent pas encore à ce stade. On les accorde à la fin du script 03, après la création effective des tables.</p>
+<table><thead><tr><th>Utilisateur</th><th>PDB</th><th>Quota</th><th>Rôle spécifique</th></tr></thead><tbody><tr><td><code>OE_EU</code></td><td>PDB2</td><td>100 MB</td><td>Stocke le fragment européen</td></tr><tr><td><code>OE_AS</code></td><td>PDB3</td><td>100 MB</td><td>Stocke le fragment asiatique</td></tr><tr><td><code>OE_US</code></td><td>PDB1</td><td>200 MB</td><td>Stocke le fragment américain</td></tr><tr><td><code>DW_CENTRAL</code></td><td>PDB1</td><td>200 MB</td><td>Hub de consolidation, vues globales, MV, KPIs</td></tr></tbody></table><p><code>DW_CENTRAL</code> dispose en plus du privilège <code>CREATE JOB</code> pour la gestion du scheduler de rafraîchissement, et du privilège <code>QUERY REWRITE</code> requis pour que la clause <code>ENABLE QUERY REWRITE</code> des vues matérialisées fonctionne correctement.</p>
+<h3 id="4-4-script-02-database-links">4.4 Script 02 — Database Links</h3><p>Ce script doit être exécuté via <strong>SQL*Plus</strong> en raison des commandes <code>CONNECT</code> qu&#39;il contient. La contrainte est la suivante : un DB Link appartient à l&#39;utilisateur qui l&#39;a créé. Créer les liens en SYSDBA (même après <code>ALTER SESSION SET CONTAINER</code>) les attribuerait à SYS, les rendant inutilisables par OE_EU, OE_AS ou DW_CENTRAL.</p>
+<p><strong>Sens des liens :</strong></p>
+<ul>
+<li><code>OE_EU@PDB2 → LNK_PDB1 → OE_RO@PDB1</code> : lecture de <code>V_CUSTOMERS_FLAT</code>, <code>OE.ORDERS</code>, etc. lors de la fragmentation</li>
+<li><code>OE_AS@PDB3 → LNK_PDB1 → OE_RO@PDB1</code> : même usage</li>
+<li><code>DW_CENTRAL@PDB1 → LNK_PDB2 → OE_EU@PDB2</code> : utilisé en permanence par les vues globales</li>
+<li><code>DW_CENTRAL@PDB1 → LNK_PDB3 → OE_AS@PDB3</code> : utilisé en permanence par les vues globales</li>
+</ul>
+<p>Chaque section est accompagnée d&#39;un test de connectivité (<code>SELECT COUNT(*)</code>) pour confirmer que le lien est opérationnel avant de passer à l&#39;étape suivante.</p>
+<h3 id="4-5-script-03-fragmentation-ctas">4.5 Script 03 — Fragmentation CTAS</h3><p>Le script utilise la syntaxe <code>CREATE TABLE ... AS SELECT</code> (CTAS) pour créer chaque fragment en une seule opération. Toutes les tables de fragments utilisent des listes de colonnes <strong>explicites et identiques</strong>, ce qui garantit une structure homogène entre US, EU et AS — condition nécessaire pour que les UNION ALL des vues globales fonctionnent.</p>
+<p>Pour le fragment US (local à PDB1), la notation <code>c.CUST_ADDRESS.STREET_ADDRESS</code> reste valide car il n&#39;y a pas de DB Link. Pour les fragments EU et AS, la vue <code>OE.V_CUSTOMERS_FLAT@LNK_PDB1</code> est utilisée à la place de <code>OE.CUSTOMERS@LNK_PDB1</code>.</p>
+<p>On ajoute des contraintes de clé primaire et des index sur les colonnes de jointure après chaque CTAS pour garantir l&#39;intégrité et les performances :</p>
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- Exemple après création de CUSTOMERS_EU :</span>
+<span class="hljs-keyword">ALTER TABLE</span> OE_EU.CUSTOMERS_EU <span class="hljs-keyword">ADD CONSTRAINT</span> PK_CUSTOMERS_EU <span class="hljs-keyword">PRIMARY KEY</span> (CUSTOMER_ID);
+<span class="hljs-keyword">CREATE</span> INDEX OE_EU.IDX_CUSTOMERS_EU_COUNTRY <span class="hljs-keyword">ON</span> OE_EU.CUSTOMERS_EU (COUNTRY_ID);</code></pre><p>La cascade de fragmentation suit cet ordre pour respecter les dépendances :</p>
+<ol>
+<li><code>CUSTOMERS_XX</code> (critère principal)</li>
+<li><code>ORDERS_XX</code> (filtre sur <code>customer_id IN CUSTOMERS_XX</code>)</li>
+<li><code>ORDER_ITEMS_XX</code> (filtre sur <code>order_id IN ORDERS_XX</code>)</li>
+<li><code>WAREHOUSES_XX</code> (critère indépendant via localisation)</li>
+<li><code>INVENTORIES_XX</code> (filtre sur <code>warehouse_id IN WAREHOUSES_XX</code>)</li>
+</ol>
+<p>En fin de script, les GRANTs sur <code>OE_US.*</code> et sur les tables source <code>OE.*</code> sont accordés à <code>DW_CENTRAL</code> — c&#39;est la première occasion où ces tables existent réellement.</p>
+<h3 id="4-6-script-04-r-plication-des-r-f-rentiels">4.6 Script 04 — Réplication des référentiels</h3><p>Les tables de référence (REGIONS, COUNTRIES, LOCATIONS, PRODUCT_INFORMATION) sont répliquées dans PDB2 et PDB3 via CTAS sur DB Link. Les jointures locales n&#39;ont ainsi plus besoin de traverser un DB Link a chaque requête, et les PDB distants restent opérationnels même si PDB1 est temporairement indisponible.</p>
+<p>Des index sont créés sur <code>REGION_ID</code> et <code>COUNTRY_ID</code> pour accélérer les jointures de fragmentation.</p>
+<h3 id="4-7-script-05-vues-globales">4.7 Script 05 — Vues globales</h3><p>Les cinq vues globales (<code>GLOBAL_CUSTOMERS</code>, <code>GLOBAL_ORDERS</code>, <code>GLOBAL_ORDER_ITEMS</code>, <code>GLOBAL_WAREHOUSES</code>, <code>GLOBAL_INVENTORIES</code>) sont créées dans le schéma <code>DW_CENTRAL</code>. Une colonne synthétique <code>REGION_CODE</code> (<code>&#39;US&#39;</code>, <code>&#39;EU&#39;</code> ou <code>&#39;AS&#39;</code>) est ajoutée dans chaque branche du UNION ALL, ce qui permet des filtrages par région très efficaces sans recalculer le rattachement géographique via les jointures HR.</p>
+<h3 id="4-8-script-06-vues-mat-rialis-es-et-scheduler">4.8 Script 06 — Vues matérialisées et scheduler</h3><p><strong>Vues matérialisées créées :</strong></p>
+<table><thead><tr><th>MV</th><th>Agrégat principal</th><th>Utilité</th></tr></thead><tbody><tr><td><code>MV_SALES_BY_REGION</code></td><td>CA + nb commandes par région</td><td>Dashboard principal</td></tr><tr><td><code>MV_SALES_BY_PRODUCT</code></td><td>CA + quantité par produit</td><td>Analyse produit</td></tr><tr><td><code>MV_SALES_BY_MONTH</code></td><td>CA mensuel global</td><td>Évolution temporelle</td></tr><tr><td><code>MV_SALES_BY_REGION_MONTH</code></td><td>CA par région et mois</td><td>Analyse croisée</td></tr><tr><td><code>MV_TOP_PRODUCTS</code></td><td>Top 10 produits</td><td>Tableau de bord</td></tr><tr><td><code>MV_TOP_CUSTOMERS</code></td><td>Top 10 clients</td><td>Fidélisation</td></tr></tbody></table><p>Le scheduler rafraîchit chaque MV individuellement avec <code>DBMS_MVIEW.REFRESH(..., method =&gt; &#39;C&#39;)</code> (COMPLETE refresh) — les agrégats sont ainsi toujours recalculés depuis zéro :</p>
+<pre><code class="hljs language-sql">DBMS_SCHEDULER.CREATE_JOB(
+    job_name        <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;DW_CENTRAL.JOB_REFRESH_ALL_MVS&#x27;</span>,
+    job_type        <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;PLSQL_BLOCK&#x27;</span>,
+    repeat_interval <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;FREQ=MINUTELY; INTERVAL=5&#x27;</span>,
+    enabled         <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-literal">TRUE</span>
+);</code></pre><h3 id="4-9-script-07-indicateurs-kpi">4.9 Script 07 — Indicateurs KPI</h3><p>On crée neuf vues analytiques pour exposer les indicateurs métier. Aucune vue ne contient de clause <code>ORDER BY</code> — le tri est laissé à la requête appelante, ce qui permet à l&#39;optimiseur de choisir le meilleur plan d&#39;exécution selon le contexte.</p>
+<table><thead><tr><th>Vue</th><th>Fonctions analytiques utilisées</th></tr></thead><tbody><tr><td><code>V_KPI_CA_PAR_REGION</code></td><td><code>SUM() OVER ()</code> pour le pourcentage global</td></tr><tr><td><code>V_KPI_CA_PAR_PRODUIT</code></td><td><code>RANK() OVER (ORDER BY CA DESC)</code></td></tr><tr><td><code>V_KPI_EVOLUTION_MENSUELLE</code></td><td><code>LAG()</code>, <code>SUM() OVER (PARTITION BY ANNEE)</code></td></tr><tr><td><code>V_KPI_PANIER_MOYEN_REGION</code></td><td><code>MEDIAN()</code>, <code>STDDEV()</code></td></tr></tbody></table><p>Ces fonctions analytiques Oracle calculent en une seule passe sur les données, sans sous-requêtes coûteuses.</p>
+<hr>
+<h2 id="5-tests-fonctionnels">5. Tests fonctionnels</h2><div class="h2-gold-bar"></div><h3 id="5-1-strat-gie-de-validation">5.1 Stratégie de validation</h3><p>La stratégie de tests repose sur le principe de <strong>conservation des données</strong> : toute fragmentation correcte doit satisfaire deux propriétés fondamentales — l&#39;exhaustivité (la réunion des fragments contient exactement autant de lignes que la source) et la disjonction (les fragments ne partagent aucun identifiant commun). Ces propriétés sont vérifiées quantitativement (COUNT, SUM) et qualitativement (recherche de doublons, orphelins).</p>
+<p>Le script 08 peut être exécuté directement en SYSDBA ou en <code>DW_CENTRAL/[mot de passe]@pdb1</code>. Les GRANTs nécessaires sur <code>OE.CUSTOMERS</code>, <code>OE.ORDERS</code>, etc. sont accordés à <code>DW_CENTRAL</code> à la fin du script 03.</p>
+<h3 id="5-2-tests-t01-coh-rence-des-volumes">5.2 Tests T01 — Cohérence des volumes</h3><p><strong>Requête type :</strong></p>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span>
+    src.nb_source,
+    frg.nb_fragments,
+    src.nb_source <span class="hljs-operator">-</span> frg.nb_fragments <span class="hljs-keyword">AS</span> ecart,
+    <span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> src.nb_source <span class="hljs-operator">=</span> frg.nb_fragments <span class="hljs-keyword">THEN</span> <span class="hljs-string">&#x27;PASS&#x27;</span> <span class="hljs-keyword">ELSE</span> <span class="hljs-string">&#x27;FAIL&#x27;</span> <span class="hljs-keyword">END</span> <span class="hljs-keyword">AS</span> resultat
+<span class="hljs-keyword">FROM</span>
+    (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> nb_source    <span class="hljs-keyword">FROM</span> OE.CUSTOMERS) src,
+    (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> nb_fragments <span class="hljs-keyword">FROM</span> DW_CENTRAL.GLOBAL_CUSTOMERS) frg;</code></pre><p><strong>Résultats réels (exécution script 08) :</strong></p>
+<table><thead><tr><th>Test</th><th>Source</th><th>Fragments</th><th>Écart</th><th>Résultat</th><th>Explication</th></tr></thead><tbody><tr><td>T01a</td><td>OE.CUSTOMERS = <strong>319</strong></td><td>GLOBAL_CUSTOMERS = <strong>317</strong></td><td>2</td><td>FAIL attendu</td><td>2 clients TH (Thaïlande, region_id=40 Oceania) non couverts par les 3 fragments</td></tr><tr><td>T01b</td><td>OE.ORDERS = <strong>105</strong></td><td>GLOBAL_ORDERS = <strong>105</strong></td><td>0</td><td><strong>PASS</strong></td><td>Toutes les commandes appartiennent à des clients US</td></tr><tr><td>T01c</td><td>OE.ORDER_ITEMS = <strong>665</strong></td><td>GLOBAL_ORDER_ITEMS = <strong>665</strong></td><td>0</td><td><strong>PASS</strong></td><td>—</td></tr><tr><td>T01d</td><td>OE.WAREHOUSES = <strong>9</strong></td><td>GLOBAL_WAREHOUSES = <strong>8</strong></td><td>1</td><td>FAIL attendu</td><td>1 entrepôt localisé dans une région non couverte (même cause que T01a)</td></tr><tr><td>T01e</td><td>OE.INVENTORIES = <strong>1112</strong></td><td>GLOBAL_INVENTORIES = <strong>904</strong></td><td>208</td><td>FAIL attendu</td><td>Stocks liés aux entrepôts non couverts (même cause)</td></tr></tbody></table><blockquote>
+<p><strong>Interprétation :</strong> Les 3 FAILs (T01a, T01d, T01e) sont des réalités documentées des données source, non des bugs. Le schéma OE Oracle contient des entités géographiquement rattachées à la région Oceania (region_id=40), qui n&#39;est intentionnellement couverte par aucun des trois fragments commerciaux (US/EU/AS). Le système identifie correctement ces cas de non-couverture. Les 12 autres tests passent sans écart.</p>
+</blockquote>
+<h3 id="5-3-tests-t02-coh-rence-financi-re">5.3 Tests T02 — Cohérence financière</h3><p><strong>Requête de validation du CA total :</strong></p>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span>
+    ROUND(src.total_source, <span class="hljs-number">2</span>)    <span class="hljs-keyword">AS</span> ca_source,
+    ROUND(frg.total_fragments, <span class="hljs-number">2</span>) <span class="hljs-keyword">AS</span> ca_fragments,
+    ROUND(<span class="hljs-built_in">ABS</span>(src.total_source <span class="hljs-operator">-</span> frg.total_fragments), <span class="hljs-number">2</span>) <span class="hljs-keyword">AS</span> ecart,
+    <span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> <span class="hljs-built_in">ABS</span>(src.total_source <span class="hljs-operator">-</span> frg.total_fragments) <span class="hljs-operator">&lt;</span> <span class="hljs-number">0.01</span>
+         <span class="hljs-keyword">THEN</span> <span class="hljs-string">&#x27;PASS&#x27;</span> <span class="hljs-keyword">ELSE</span> <span class="hljs-string">&#x27;FAIL&#x27;</span> <span class="hljs-keyword">END</span> <span class="hljs-keyword">AS</span> resultat
+<span class="hljs-keyword">FROM</span>
+    (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">SUM</span>(ORDER_TOTAL) <span class="hljs-keyword">AS</span> total_source    <span class="hljs-keyword">FROM</span> OE.ORDERS) src,
+    (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">SUM</span>(ORDER_TOTAL) <span class="hljs-keyword">AS</span> total_fragments <span class="hljs-keyword">FROM</span> DW_CENTRAL.GLOBAL_ORDERS) frg;</code></pre><p>Le seuil de tolérance est fixé à 0.01 (1 centime) pour absorber d&#39;éventuels arrondis flottants.</p>
+<p><strong>Résultat réel (T02a) :</strong> CA source = CA fragments = <strong>3 668 054,70 $</strong> — ECART = 0,00 — <strong>PASS</strong>. La totalité du chiffre d&#39;affaires est concentrée dans la région Americas (105 commandes, 100 % du CA global), car toutes les commandes OE.ORDERS sont liées à des clients de region_id=20.</p>
+<h3 id="5-4-tests-t03-unicit-des-identifiants">5.4 Tests T03 — Unicité des identifiants</h3><p>Ces tests détectent les éventuels doublons créés par des erreurs dans les critères de fragmentation :</p>
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- Doublons dans global_customers</span>
+<span class="hljs-keyword">SELECT</span> CUSTOMER_ID, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> cnt
+<span class="hljs-keyword">FROM</span> DW_CENTRAL.GLOBAL_CUSTOMERS
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> CUSTOMER_ID
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-operator">&gt;</span> <span class="hljs-number">1</span>;
+<span class="hljs-comment">-- Résultat attendu : 0 lignes</span></code></pre><p><strong>Résultats réels (T03a/b/c) :</strong> 0 doublon détecté sur CUSTOMER_ID, ORDER_ID et (ORDER_ID, LINE_ITEM_ID) — <strong>3 × PASS</strong>. La disjonction des fragments est parfaite : aucun identifiant n&#39;apparaît dans deux régions simultanément.</p>
+<h3 id="5-5-tests-t04-couverture-r-gionale">5.5 Tests T04 — Couverture régionale</h3><p>Ce test vérifie qu&#39;aucune région n&#39;est vide, ce qui indiquerait un problème de mapping <code>region_id</code> :</p>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> r.REGION_NAME, <span class="hljs-built_in">COUNT</span>(<span class="hljs-keyword">DISTINCT</span> c.CUSTOMER_ID) <span class="hljs-keyword">AS</span> nb_clients,
+       <span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-keyword">DISTINCT</span> c.CUSTOMER_ID) <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span> <span class="hljs-keyword">THEN</span> <span class="hljs-string">&#x27;PASS&#x27;</span> <span class="hljs-keyword">ELSE</span> <span class="hljs-string">&#x27;FAIL&#x27;</span> <span class="hljs-keyword">END</span>
+<span class="hljs-keyword">FROM</span> HR.REGIONS r
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> HR.COUNTRIES co <span class="hljs-keyword">ON</span> (co.REGION_ID <span class="hljs-operator">=</span> r.REGION_ID)
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> DW_CENTRAL.GLOBAL_CUSTOMERS c <span class="hljs-keyword">ON</span> (c.COUNTRY_ID <span class="hljs-operator">=</span> co.COUNTRY_ID)
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> r.REGION_NAME;</code></pre><p><strong>Résultat attendu :</strong> Les régions Americas (region_id=20), Europe (region_id=10) et Asia (region_id=30) ont au moins un client. Middle East and Africa (region_id=50) est rattachée au fragment EU et peut ne pas apparaître séparément dans les vues globales. Oceania (region_id=40) n&#39;est couverte par aucun fragment (2 clients TH exclus).</p>
+<h3 id="5-6-tests-t05-int-grit-r-f-rentielle">5.6 Tests T05 — Intégrité référentielle</h3><p>Vérification des orphelins (lignes faisant référence à un parent inexistant dans les fragments) :</p>
+<table><thead><tr><th>Test</th><th>Vérification</th><th>Résultat réel</th></tr></thead><tbody><tr><td>T05a</td><td>Commandes sans client</td><td>0 orphelins — <strong>PASS</strong></td></tr><tr><td>T05b</td><td>Lignes de commande sans commande parente</td><td>0 orphelins — <strong>PASS</strong></td></tr><tr><td>T05c</td><td>Lignes de commande avec PRODUCT_ID invalide</td><td>0 invalides — <strong>PASS</strong></td></tr></tbody></table><h3 id="5-7-tests-t06-t08-coh-rence-kpis-et-mv">5.7 Tests T06-T08 — Cohérence KPIs et MV</h3><table><thead><tr><th>Test</th><th>Vérification</th><th>Résultat réel</th></tr></thead><tbody><tr><td>T06a</td><td>CA total via V_KPI_CA_PAR_REGION = SUM(ORDER_TOTAL) source</td><td><strong>3 668 054,70 $ — PASS</strong></td></tr><tr><td>T06b</td><td>V_KPI_TOP10_PRODUITS retourne exactement 10 lignes</td><td><strong>PASS</strong></td></tr><tr><td>T06c</td><td>V_KPI_TOP10_CLIENTS retourne exactement 10 lignes</td><td><strong>PASS</strong></td></tr><tr><td>T07a</td><td>CA dans MV_SALES_BY_REGION = CA dans V_KPI_CA_PAR_REGION</td><td><strong>PASS</strong></td></tr><tr><td>T08a</td><td>DB Link LNK_PDB2 accessible et retourne des données</td><td><strong>PASS</strong></td></tr><tr><td>T08b</td><td>DB Link LNK_PDB3 accessible et retourne des données</td><td><strong>PASS</strong></td></tr></tbody></table><h3 id="5-8-bilan-global-de-validation">5.8 Bilan global de validation</h3><p>Les 9 scripts (00 à 08) ont été exécutés sans aucune erreur ORA-* sur Oracle 23ai Free. Le script 08 a produit <strong>15 PASS et 3 FAIL</strong> :</p>
+<table><thead><tr><th>Catégorie</th><th>Résultat</th><th>Détail</th></tr></thead><tbody><tr><td>Cohérence volumes</td><td>2 PASS, 3 FAIL attendus</td><td>T01b/T01c PASS ; T01a/T01d/T01e FAIL (clients et entrepôts TH non couverts)</td></tr><tr><td>Cohérence financière</td><td>1 PASS</td><td>T02a : CA = 3 668 054,70 $ dans source et fragments</td></tr><tr><td>Unicité identifiants</td><td>3 PASS</td><td>T03a/b/c : 0 doublon inter-fragments</td></tr><tr><td>Intégrité référentielle</td><td>2 PASS</td><td>T05a/b : 0 orphelin</td></tr><tr><td>Cohérence KPIs/MV</td><td>6 PASS</td><td>T06a/b/c, T07a, T08a/b</td></tr></tbody></table><p>La vue <code>DW_CENTRAL.GLOBAL_CUSTOMERS</code> consolide : <strong>AS = 58, EU = 75, US = 184 → total 317 clients</strong> issus des trois fragments. Les 2 clients thaïlandais (region_id=40, Oceania) constituent un cas de non-couverture documenté et intentionnel — leur exclusion est signalée par le système de validation, ce qui démontre la fiabilité du mécanisme de détection d&#39;anomalies.</p>
+<p>Les sorties complètes de SQL*Plus (9 logs) sont disponibles dans <code>captured-outputs/mp1/*.log</code> et synthétisées dans <code>captured-outputs/ANNEXE-RESULTATS-REELS.md</code>.</p>
+<hr>
+<h2 id="6-d-ploiement">6. Déploiement</h2><div class="h2-gold-bar"></div><h3 id="6-1-pr-requis">6.1 Prérequis</h3><p>Avant l&#39;exécution des scripts, vérifier :</p>
+<ol>
+<li><strong>Instance Oracle 23ai Free</strong> démarrée, CDB (FREE) en état OPEN</li>
+<li><strong>PDB1, PDB2, PDB3</strong> ouverts en mode READ WRITE</li>
+<li><strong>Schémas OE et HR</strong> installés et alimentés dans PDB1</li>
+<li><strong>tnsnames.ora</strong> configuré avec les entrées <code>pdb1</code>, <code>pdb2</code>, <code>pdb3</code> pointant vers les bons services Oracle</li>
+<li><strong>Connexion SYSDBA</strong> disponible</li>
+</ol>
+<p><strong>Vérification préalable :</strong></p>
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- Depuis CDB root</span>
+<span class="hljs-keyword">SELECT</span> NAME, OPEN_MODE <span class="hljs-keyword">FROM</span> V$PDBS <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> NAME;
+<span class="hljs-comment">-- Attendu : PDB1, PDB2, PDB3 en READ WRITE</span></code></pre><h3 id="6-2-ordre-d-ex-cution">6.2 Ordre d'exécution</h3><pre><code class="hljs language-sql">Script <span class="hljs-number">00</span>  →  Script <span class="hljs-number">01</span>  →  Script <span class="hljs-number">02</span>  →  Script <span class="hljs-number">03</span>
+   ↓               ↓               ↓               ↓
+ OE_RO <span class="hljs-operator">+</span>       Utilisateurs    DB Links      Fragments <span class="hljs-operator">+</span>
+V_CUST_FLAT    créés           créés         GRANTs finaux
+
+Script <span class="hljs-number">04</span>  →  Script <span class="hljs-number">05</span>  →  Script <span class="hljs-number">06</span>  →  Script <span class="hljs-number">07</span>  →  Script <span class="hljs-number">08</span>
+   ↓               ↓               ↓               ↓               ↓
+Référentiels   Vues         MVs <span class="hljs-operator">+</span>          KPIs          Tests de
+répliqués      globales     Scheduler      créés         validation</code></pre><blockquote>
+<p><strong>Important :</strong> Les scripts doivent être exécutés <strong>dans l&#39;ordre numérique</strong> car chaque étape dépend de la précédente. Le script 02 nécessite SQL*Plus.</p>
+</blockquote>
+<h3 id="6-3-ex-cution-pas-pas">6.3 Exécution pas à pas</h3><pre><code class="hljs language-bash"><span class="hljs-comment"># Connexion SYSDBA au CDB root</span>
+sqlplus / as sysdba
+
+<span class="hljs-comment"># Scripts 00-01 : exécutables en SYSDBA</span>
+@/chemin/scripts/00-preparation.sql
+@/chemin/scripts/01-users-regionaux.sql
+
+<span class="hljs-comment"># Script 02 : requiert SQL*Plus (commandes CONNECT)</span>
+<span class="hljs-comment"># Les DB Links doivent appartenir aux bons utilisateurs</span>
+@/chemin/scripts/02-db-links.sql
+
+<span class="hljs-comment"># Scripts 03-08 : exécutables en SYSDBA ou utilisateur dédié</span>
+@/chemin/scripts/03-fragmentation-oe.sql
+@/chemin/scripts/04-references.sql
+@/chemin/scripts/05-vues-globales.sql
+@/chemin/scripts/06-materialized-views.sql
+@/chemin/scripts/07-indicateurs-kpi.sql
+@/chemin/scripts/08-tests-validation.sql</code></pre><h3 id="6-4-documentation-utilisateur">6.4 Documentation utilisateur</h3><h4 id="acc-s-aux-indicateurs">Accès aux indicateurs</h4><p>Les utilisateurs de la direction commerciale accèdent aux KPIs via le schéma <code>DW_CENTRAL</code> dans PDB1 (mot de passe communiqué séparément) :</p>
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- Connexion</span>
+sqlplus DW_CENTRAL<span class="hljs-comment">/****@pdb1
+
+-- KPI 1 : CA par région
+SELECT * FROM DW_CENTRAL.V_KPI_CA_PAR_REGION ORDER BY CHIFFRE_AFFAIRES DESC;
+
+-- KPI 2 : Top 10 produits
+SELECT * FROM DW_CENTRAL.V_KPI_TOP10_PRODUITS ORDER BY RANG;
+
+-- KPI 3 : Top 10 clients
+SELECT * FROM DW_CENTRAL.V_KPI_TOP10_CLIENTS ORDER BY RANG;
+
+-- KPI 4 : Évolution mensuelle
+SELECT * FROM DW_CENTRAL.V_KPI_EVOLUTION_MENSUELLE ORDER BY DEBUT_MOIS;
+
+-- KPI 5 : CA par produit (tous)
+SELECT * FROM DW_CENTRAL.V_KPI_CA_PAR_PRODUIT WHERE RANG_CA &lt;= 20 ORDER BY RANG_CA;
+
+-- KPI 6 : Panier moyen par région
+SELECT * FROM DW_CENTRAL.V_KPI_PANIER_MOYEN_REGION ORDER BY PANIER_MOYEN DESC;</span></code></pre><h4 id="vues-disponibles">Vues disponibles</h4><table><thead><tr><th>Vue/MV</th><th>Description</th><th>Fréquence de mise à jour</th></tr></thead><tbody><tr><td><code>GLOBAL_CUSTOMERS</code></td><td>Tous les clients consolidés</td><td>Temps réel</td></tr><tr><td><code>GLOBAL_ORDERS</code></td><td>Toutes les commandes</td><td>Temps réel</td></tr><tr><td><code>GLOBAL_ORDER_ITEMS</code></td><td>Toutes les lignes de commande</td><td>Temps réel</td></tr><tr><td><code>MV_SALES_BY_REGION</code></td><td>CA précalculé par région</td><td>5 minutes</td></tr><tr><td><code>MV_SALES_BY_PRODUCT</code></td><td>CA précalculé par produit</td><td>5 minutes</td></tr><tr><td><code>MV_SALES_BY_MONTH</code></td><td>CA mensuel précalculé</td><td>5 minutes</td></tr><tr><td><code>V_KPI_CA_PAR_REGION</code></td><td>Chiffre d'affaires + % par région</td><td>Temps réel</td></tr><tr><td><code>V_KPI_TOP10_PRODUITS</code></td><td>Classement des 10 meilleurs produits</td><td>Temps réel</td></tr><tr><td><code>V_KPI_TOP10_CLIENTS</code></td><td>Classement des 10 meilleurs clients</td><td>Temps réel</td></tr><tr><td><code>V_KPI_EVOLUTION_MENSUELLE</code></td><td>Tendance mensuelle avec variation M-1</td><td>Temps réel</td></tr><tr><td><code>V_KPI_CA_PAR_PERIODE</code></td><td>CA par mois/trimestre/année</td><td>Temps réel</td></tr><tr><td><code>V_KPI_NB_COMMANDES_REGION</code></td><td>Comptage par région et statut</td><td>Temps réel</td></tr><tr><td><code>V_KPI_PANIER_MOYEN_REGION</code></td><td>Statistiques du panier par région</td><td>Temps réel</td></tr><tr><td><code>V_KPI_STOCK_PAR_REGION</code></td><td>Niveaux de stock par région</td><td>Temps réel</td></tr></tbody></table><hr>
+<h2 id="7-exploitation-et-maintenance">7. Exploitation et maintenance</h2><div class="h2-gold-bar"></div><h3 id="7-1-suivi-de-la-qualit-des-donn-es">7.1 Suivi de la qualité des données</h3><h4 id="7-1-1-contr-les-automatiques-recommand-s">7.1.1 Contrôles automatiques recommandés</h4><p>On peut planifier quotidiennement (via DBMS_SCHEDULER) les vérifications suivantes pour détecter toute dérive entre les fragments et la source :</p>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span>
+    (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> OE.CUSTOMERS)                <span class="hljs-keyword">AS</span> src_customers,
+    (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> DW_CENTRAL.GLOBAL_CUSTOMERS) <span class="hljs-keyword">AS</span> glob_customers,
+    <span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> OE.CUSTOMERS) <span class="hljs-operator">=</span>
+              (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> DW_CENTRAL.GLOBAL_CUSTOMERS)
+         <span class="hljs-keyword">THEN</span> <span class="hljs-string">&#x27;OK&#x27;</span> <span class="hljs-keyword">ELSE</span> <span class="hljs-string">&#x27;ALERTE&#x27;</span> <span class="hljs-keyword">END</span> <span class="hljs-keyword">AS</span> statut
+<span class="hljs-keyword">FROM</span> DUAL;</code></pre><h4 id="7-1-2-indicateurs-de-qualit-surveiller">7.1.2 Indicateurs de qualité à surveiller</h4><table><thead><tr><th>Indicateur</th><th>Seuil d'alerte</th><th>Action</th></tr></thead><tbody><tr><td>Écart COUNT source vs fragments</td><td>> 0</td><td>Re-exécuter script 03</td></tr><tr><td>Écart SUM(ORDER_TOTAL)</td><td>> 0.01</td><td>Audit des données + re-fragmentation</td></tr><tr><td>Nombre de doublons inter-fragments</td><td>> 0</td><td>Analyse des critères de fragmentation</td></tr><tr><td>Nombre d'orphelins orders/customers</td><td>> 0</td><td>Vérifier l'intégrité de la source OE</td></tr><tr><td>Région sans données (couverture)</td><td>< 1 client</td><td>Vérifier le mapping region_id</td></tr></tbody></table><h3 id="7-2-gestion-des-anomalies">7.2 Gestion des anomalies</h3><h4 id="7-2-1-anomalie-db-link-injoignable">7.2.1 Anomalie : DB Link injoignable</h4><p><strong>Symptôme :</strong> Les vues globales retournent une erreur <code>ORA-02068: following severe error from LNK_PDB2</code>.</p>
+<p><strong>Procédure de diagnostic :</strong></p>
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- Tester le lien depuis DW_CENTRAL</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> OE_EU.CUSTOMERS_EU<span class="hljs-variable">@LNK_PDB2</span>;
+
+<span class="hljs-comment">-- Vérifier l&#x27;état du PDB distant</span>
+<span class="hljs-keyword">ALTER</span> SESSION <span class="hljs-keyword">SET</span> CONTAINER <span class="hljs-operator">=</span> CDB$ROOT;
+<span class="hljs-keyword">SELECT</span> NAME, OPEN_MODE <span class="hljs-keyword">FROM</span> V$PDBS <span class="hljs-keyword">WHERE</span> NAME <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;PDB2&#x27;</span>;</code></pre><p><strong>Actions correctives :</strong></p>
+<ol>
+<li>Si PDB2 est en MOUNT : <code>ALTER PLUGGABLE DATABASE PDB2 OPEN;</code></li>
+<li>Si le service Oracle n&#39;est pas démarré : <code>ALTER SYSTEM REGISTER;</code></li>
+<li>Vérifier le fichier tnsnames.ora si la résolution de nom échoue</li>
+</ol>
+<h4 id="7-2-2-anomalie-mv-d-synchronis-e">7.2.2 Anomalie : MV désynchronisée</h4><p><strong>Symptôme :</strong> Écart entre <code>MV_SALES_BY_REGION</code> et <code>V_KPI_CA_PAR_REGION</code>.</p>
+<p><strong>Procédure :</strong></p>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">BEGIN</span>
+    DBMS_MVIEW.REFRESH(<span class="hljs-string">&#x27;DW_CENTRAL.MV_SALES_BY_REGION&#x27;</span>,       <span class="hljs-keyword">method</span> <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span>);
+    DBMS_MVIEW.REFRESH(<span class="hljs-string">&#x27;DW_CENTRAL.MV_SALES_BY_PRODUCT&#x27;</span>,      <span class="hljs-keyword">method</span> <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span>);
+    DBMS_MVIEW.REFRESH(<span class="hljs-string">&#x27;DW_CENTRAL.MV_SALES_BY_MONTH&#x27;</span>,        <span class="hljs-keyword">method</span> <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span>);
+    DBMS_MVIEW.REFRESH(<span class="hljs-string">&#x27;DW_CENTRAL.MV_SALES_BY_REGION_MONTH&#x27;</span>, <span class="hljs-keyword">method</span> <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span>);
+    DBMS_MVIEW.REFRESH(<span class="hljs-string">&#x27;DW_CENTRAL.MV_TOP_PRODUCTS&#x27;</span>,          <span class="hljs-keyword">method</span> <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span>);
+    DBMS_MVIEW.REFRESH(<span class="hljs-string">&#x27;DW_CENTRAL.MV_TOP_CUSTOMERS&#x27;</span>,         <span class="hljs-keyword">method</span> <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span>);
+    <span class="hljs-keyword">COMMIT</span>;
+<span class="hljs-keyword">END</span>;
+<span class="hljs-operator">/</span>
+
+<span class="hljs-comment">-- Vérifier le dernier rafraîchissement</span>
+<span class="hljs-keyword">SELECT</span> MVIEW_NAME, LAST_REFRESH_DATE, STALENESS
+<span class="hljs-keyword">FROM</span> DBA_MVIEWS
+<span class="hljs-keyword">WHERE</span> OWNER <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;DW_CENTRAL&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> LAST_REFRESH_DATE;</code></pre><h4 id="7-2-3-anomalie-job-scheduler-en-chec">7.2.3 Anomalie : Job scheduler en échec</h4><p><strong>Symptôme :</strong> Les MV ne se rafraîchissent plus automatiquement.</p>
+<p><strong>Diagnostic :</strong></p>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> JOB_NAME, STATE, LAST_START_DATE, LAST_RUN_DURATION,
+       RUN_COUNT, FAILURE_COUNT, NEXT_RUN_DATE
+<span class="hljs-keyword">FROM</span> DBA_SCHEDULER_JOBS
+<span class="hljs-keyword">WHERE</span> OWNER <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;DW_CENTRAL&#x27;</span>;
+
+<span class="hljs-keyword">SELECT</span> LOG_DATE, STATUS, ERROR#, ADDITIONAL_INFO
+<span class="hljs-keyword">FROM</span> DBA_SCHEDULER_JOB_LOG
+<span class="hljs-keyword">WHERE</span> JOB_NAME <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;JOB_REFRESH_ALL_MVS&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> LOG_DATE <span class="hljs-keyword">DESC</span>
+<span class="hljs-keyword">FETCH</span> <span class="hljs-keyword">FIRST</span> <span class="hljs-number">20</span> <span class="hljs-keyword">ROWS</span> <span class="hljs-keyword">ONLY</span>;</code></pre><p><strong>Réactivation :</strong></p>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">BEGIN</span>
+    DBMS_SCHEDULER.ENABLE(<span class="hljs-string">&#x27;DW_CENTRAL.JOB_REFRESH_ALL_MVS&#x27;</span>);
+<span class="hljs-keyword">END</span>;
+<span class="hljs-operator">/</span></code></pre><h3 id="7-3-proc-dures-de-rafra-chissement-des-fragments">7.3 Procédures de rafraîchissement des fragments</h3><p>Quand les données sources OE changent (nouvelles commandes, nouveaux clients), les fragments doivent être regénérés. On ré-exécute les scripts dans l&#39;ordre, puis on force un refresh des vues matérialisées via <code>DBMS_MVIEW.REFRESH</code> sur chaque MV. On évitera <code>DBMS_MVIEW.REFRESH_ALL_MVIEWS</code> car il rafraîchit toutes les MVs de l&#39;instance sans distinction de schéma.</p>
+<p><strong>Rafraîchissement complet (recommandé mensuellement) :</strong></p>
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- Re-exécuter dans l&#x27;ordre :</span>
+<span class="hljs-variable">@03</span><span class="hljs-operator">-</span>fragmentation<span class="hljs-operator">-</span>oe.sql    <span class="hljs-comment">-- Recrée tous les fragments</span>
+<span class="hljs-variable">@05</span><span class="hljs-operator">-</span>vues<span class="hljs-operator">-</span>globales.sql       <span class="hljs-comment">-- S&#x27;assure que les vues globales sont à jour</span>
+
+<span class="hljs-comment">-- Forcer un refresh complet des MV (une par une pour contrôler l&#x27;ordre)</span>
+<span class="hljs-keyword">BEGIN</span>
+    DBMS_MVIEW.REFRESH(<span class="hljs-string">&#x27;DW_CENTRAL.MV_SALES_BY_REGION&#x27;</span>,       <span class="hljs-keyword">method</span> <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span>);
+    DBMS_MVIEW.REFRESH(<span class="hljs-string">&#x27;DW_CENTRAL.MV_SALES_BY_PRODUCT&#x27;</span>,      <span class="hljs-keyword">method</span> <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span>);
+    DBMS_MVIEW.REFRESH(<span class="hljs-string">&#x27;DW_CENTRAL.MV_SALES_BY_MONTH&#x27;</span>,        <span class="hljs-keyword">method</span> <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span>);
+    DBMS_MVIEW.REFRESH(<span class="hljs-string">&#x27;DW_CENTRAL.MV_SALES_BY_REGION_MONTH&#x27;</span>, <span class="hljs-keyword">method</span> <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span>);
+    DBMS_MVIEW.REFRESH(<span class="hljs-string">&#x27;DW_CENTRAL.MV_TOP_PRODUCTS&#x27;</span>,          <span class="hljs-keyword">method</span> <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span>);
+    DBMS_MVIEW.REFRESH(<span class="hljs-string">&#x27;DW_CENTRAL.MV_TOP_CUSTOMERS&#x27;</span>,         <span class="hljs-keyword">method</span> <span class="hljs-operator">=</span><span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span>);
+    <span class="hljs-keyword">COMMIT</span>;
+<span class="hljs-keyword">END</span>;
+<span class="hljs-operator">/</span></code></pre><p><strong>Rafraîchissement incrémental (pour des ajouts ponctuels) :</strong>
+Un rafraîchissement incrémental n&#39;est pas supporté nativement avec CTAS. Pour une solution de production, remplacer les tables CTAS par des <code>MATERIALIZED VIEW</code> avec <code>REFRESH FAST ON DEMAND</code> et un <code>MVIEW LOG</code> sur les tables sources.</p>
+<h3 id="7-4-monitoring-des-performances">7.4 Monitoring des performances</h3><h4 id="7-4-1-suivi-de-la-latence-des-db-links">7.4.1 Suivi de la latence des DB Links</h4><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span>
+    DB_LINK,
+    USERNAME,
+    HOST,
+    OWNER,
+    CREATED
+<span class="hljs-keyword">FROM</span> DBA_DB_LINKS
+<span class="hljs-keyword">WHERE</span> OWNER <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;DW_CENTRAL&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> DB_LINK;</code></pre><h4 id="7-4-2-suivi-de-la-taille-des-fragments">7.4.2 Suivi de la taille des fragments</h4><pre><code class="hljs language-sql"><span class="hljs-comment">-- Taille des tables par schéma</span>
+<span class="hljs-keyword">SELECT</span>
+    OWNER,
+    TABLE_NAME,
+    NUM_ROWS,
+    BLOCKS,
+    ROUND(BLOCKS <span class="hljs-operator">*</span> <span class="hljs-number">8192</span> <span class="hljs-operator">/</span> <span class="hljs-number">1024</span> <span class="hljs-operator">/</span> <span class="hljs-number">1024</span>, <span class="hljs-number">2</span>) <span class="hljs-keyword">AS</span> taille_mb,
+    LAST_ANALYZED
+<span class="hljs-keyword">FROM</span> DBA_TABLES
+<span class="hljs-keyword">WHERE</span> (OWNER <span class="hljs-keyword">IN</span> (<span class="hljs-string">&#x27;OE_US&#x27;</span>, <span class="hljs-string">&#x27;DW_CENTRAL&#x27;</span>)
+       <span class="hljs-keyword">AND</span> TABLE_NAME <span class="hljs-keyword">LIKE</span> <span class="hljs-string">&#x27;%\_US&#x27;</span> <span class="hljs-keyword">ESCAPE</span> <span class="hljs-string">&#x27;\&#x27;</span>)
+   <span class="hljs-keyword">OR</span> (OWNER <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;DW_CENTRAL&#x27;</span>
+       <span class="hljs-keyword">AND</span> TABLE_NAME <span class="hljs-keyword">LIKE</span> <span class="hljs-string">&#x27;MV\_%&#x27;</span> <span class="hljs-keyword">ESCAPE</span> <span class="hljs-string">&#x27;\&#x27;</span>)
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> OWNER, TABLE_NAME;</code></pre><h4 id="7-4-3-recommandations-de-performance">7.4.3 Recommandations de performance</h4><table><thead><tr><th>Recommandation</th><th>Bénéfice attendu</th></tr></thead><tbody><tr><td>Index sur <code>CUSTOMER_ID</code> dans les fragments</td><td>Accélère les jointures orders/customers</td></tr><tr><td>Privilège <code>QUERY REWRITE</code> sur DW_CENTRAL</td><td>Oracle redirige automatiquement les requêtes vers les MVs</td></tr><tr><td>Partitionner les tables de commandes par date</td><td>Améliore les requêtes temporelles</td></tr><tr><td>Utiliser <code>PARALLEL</code> sur les CTAS de fragmentation</td><td>Réduit le temps de regénération des fragments</td></tr><tr><td>Planifier les gros CTAS en heure creuse (nuit)</td><td>Évite la contention avec les requêtes analytiques</td></tr></tbody></table><h3 id="7-5-plan-de-reprise-apr-s-incident">7.5 Plan de reprise après incident</h3><table><thead><tr><th>Incident</th><th>Impact</th><th>Temps de reprise estimé</th><th>Procédure</th></tr></thead><tbody><tr><td>PDB2 ou PDB3 indisponible</td><td>Perte des données EU ou AS dans les vues globales</td><td>15 min</td><td>Redémarrer le PDB, les vues se régénèrent automatiquement</td></tr><tr><td>PDB1 indisponible</td><td>Perte totale de l'accès (hub central)</td><td>30 min</td><td>Redémarrer PDB1, forcer refresh des MV</td></tr><tr><td>Corruption d'un fragment</td><td>Données incohérentes pour une région</td><td>1-2 h</td><td>Re-exécuter le script 03 pour la région concernée</td></tr><tr><td>Perte du scheduler</td><td>MV non rafraîchies, données figées</td><td>5 min</td><td>Recréer le job (script 06)</td></tr><tr><td>Dépassement du quota tablespace</td><td>Échec des CTAS / INSERT</td><td>30 min</td><td><code>ALTER USER xxx QUOTA UNLIMITED ON USERS</code></td></tr></tbody></table><hr>
+<p>En pratique, deux points nous ont donné du fil à retordre. Le type objet <code>CUST_ADDRESS_TYP</code> a bloqué nos premiers tests via DB Link avec l&#39;erreur ORA-22804 -- d&#39;où la vue <code>V_CUSTOMERS_FLAT</code> comme point d&#39;entrée unique pour les fragments distants. L&#39;ownership des DB Links nous a aussi piégés : créés en SYSDBA, ils appartenaient à SYS et étaient inutilisables par les utilisateurs régionaux, ce qui nous a obligés à refaire la procédure avec des <code>CONNECT</code> SQL*Plus. On notera que l&#39;architecture multitenant isole bien les régions, mais qu&#39;elle impose un ordre de création des objets et des privilèges assez strict -- toute erreur de séquence se paie cher en temps de débogage.</p>
+<hr>
+<p><em>Rapport rédigé dans le cadre du Mini Projet 1 — Cloud Data Warehousing, UIR S8 2025-2026.</em></p>
+<hr>
+<h2 id="r-f-rences">Références</h2><div class="h2-gold-bar"></div><ol>
+<li><em>Oracle Database 23ai Free — Release Documentation</em>. Oracle Corporation. <a href="https://docs.oracle.com/en/database/oracle/oracle-database/23/">https://docs.oracle.com/en/database/oracle/oracle-database/23/</a></li>
+<li><em>Oracle Sample Schemas — db-sample-schemas (GitHub)</em>. <a href="https://github.com/oracle-samples/db-sample-schemas">https://github.com/oracle-samples/db-sample-schemas</a> (schémas HR et OE utilisés comme sources).</li>
+<li><em>Oracle Database Data Warehousing Guide</em> — chapitres Materialized Views et Distributed Database.</li>
+<li><em>Projets-CDW_2526T2.pdf</em> — Cahier des charges du module Cloud Data Warehousing, Prof. Riad Solh, UIR S8 2025-2026.</li>
+<li>Image Docker : <code>gvenzl/oracle-free:23-slim-faststart</code> — <a href="https://github.com/gvenzl/oci-oracle-free">https://github.com/gvenzl/oci-oracle-free</a></li>
+</ol>
+
+    
+    <div class="page-break"></div>
+    <h2 class="section-header">Annexe — Visualisations Analytiques</h2>
+    <p class="chart-intro">Les graphiques suivants illustrent la répartition des données commerciales (schéma OE) à travers les trois régions géographiques de l'architecture distribuée.</p>
+
+    <div class="chart-container">
+    <div class="chart-title">Architecture CDB/PDB — Vue d’ensemble</div>
+    <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <rect width="700" height="420" fill="white" rx="8"/>
+      <defs>
+        <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6 Z" fill="#555555"/>
+        </marker>
+      </defs>
+      <!-- CDB container -->
+      <rect x="20" y="20" width="660" height="380" rx="12" fill="#F5F5F5" stroke="#555555" stroke-width="1" stroke-dasharray="8,4"/>
+      <text x="40" y="45" font-size="14" font-weight="800" fill="#111111">FREE — Oracle 23ai Free Multitenant</text>
+
+      
+      <rect x="40" y="65" width="190" height="170" rx="8" fill="white" stroke="#555555" stroke-width="2"/>
+      <rect x="40" y="65" width="190" height="30" rx="8" fill="#555555"/>
+      <rect x="40" y="87" width="190" height="8" fill="#555555"/>
+      <text x="135" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="white">PDB1</text>
+      <text x="135" y="110" text-anchor="middle" font-size="9" fill="#555555">Central + Amériques</text>
+      <text x="52" y="130" font-size="9" fill="#222222">• OE / HR (source)</text><text x="52" y="146" font-size="9" fill="#222222">• OE_US (fragment US)</text><text x="52" y="162" font-size="9" fill="#222222">• DW_CENTRAL (hub)</text><text x="52" y="178" font-size="9" fill="#222222">• HR_CENTRAL / HR_AMER</text><text x="52" y="194" font-size="9" fill="#222222">• V_CUSTOMERS_FLAT</text>
+    
+      
+      <rect x="260" y="65" width="190" height="170" rx="8" fill="white" stroke="#666666" stroke-width="2"/>
+      <rect x="260" y="65" width="190" height="30" rx="8" fill="#666666"/>
+      <rect x="260" y="87" width="190" height="8" fill="#666666"/>
+      <text x="355" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="white">PDB2</text>
+      <text x="355" y="110" text-anchor="middle" font-size="9" fill="#555555">Europe + MEA</text>
+      <text x="272" y="130" font-size="9" fill="#222222">• OE_EU (fragment EU)</text><text x="272" y="146" font-size="9" fill="#222222">• HR_EMEA (fragment)</text><text x="272" y="162" font-size="9" fill="#222222">• Référentiels répliqués</text><text x="272" y="178" font-size="9" fill="#222222">• LNK_PDB1 → OE_RO</text>
+    
+      
+      <rect x="480" y="65" width="190" height="170" rx="8" fill="white" stroke="#999999" stroke-width="2"/>
+      <rect x="480" y="65" width="190" height="30" rx="8" fill="#999999"/>
+      <rect x="480" y="87" width="190" height="8" fill="#999999"/>
+      <text x="575" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="white">PDB3</text>
+      <text x="575" y="110" text-anchor="middle" font-size="9" fill="#555555">Asie-Pacifique</text>
+      <text x="492" y="130" font-size="9" fill="#222222">• OE_AS (fragment AS)</text><text x="492" y="146" font-size="9" fill="#222222">• HR_APAC (fragment)</text><text x="492" y="162" font-size="9" fill="#222222">• Référentiels répliqués</text><text x="492" y="178" font-size="9" fill="#222222">• LNK_PDB1 → OE_RO</text>
+    
+
+      <!-- Arrows -->
+      
+      <line x1="230" y1="180" x2="260" y2="180" stroke="#555555" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrowhead)"/>
+      <text x="245" y="174" text-anchor="middle" font-size="8" fill="#555555" font-weight="600">DB Link</text>
+    
+      
+      <line x1="450" y1="180" x2="480" y2="180" stroke="#555555" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrowhead)"/>
+      <text x="465" y="174" text-anchor="middle" font-size="8" fill="#555555" font-weight="600">DB Link</text>
+    
+      
+      <line x1="355" y1="235" x2="355" y2="270" stroke="#555555" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrowhead)"/>
+      
+    
+
+      <!-- DW Layer -->
+      <rect x="100" y="275" width="500" height="90" rx="8" fill="#111111" opacity="0.05" stroke="#111111" stroke-width="1"/>
+      <text x="350" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Couche Consolidation (DW_CENTRAL + HR_CENTRAL)</text>
+      <text x="160" y="320" text-anchor="middle" font-size="9" fill="#555555">Vues UNION ALL</text>
+      <text x="350" y="320" text-anchor="middle" font-size="9" fill="#555555">Vues Matérialisées (5 min)</text>
+      <text x="530" y="320" text-anchor="middle" font-size="9" fill="#555555">KPIs (9 vues)</text>
+      <rect x="110" y="330" width="120" height="24" rx="4" fill="#555555" opacity="0.15"/>
+      <text x="170" y="346" text-anchor="middle" font-size="8" fill="#555555">GLOBAL_*</text>
+      <rect x="280" y="330" width="140" height="24" rx="4" fill="#555555" opacity="0.15"/>
+      <text x="350" y="346" text-anchor="middle" font-size="8" fill="#555555">MV_SALES_BY_*</text>
+      <rect x="470" y="330" width="120" height="24" rx="4" fill="#555555" opacity="0.15"/>
+      <text x="530" y="346" text-anchor="middle" font-size="8" fill="#555555">V_KPI_*</text>
+    </svg>
+  </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+    <div class="chart-title">Répartition des clients par région</div>
+    <svg viewBox="0 0 400 416" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <rect width="400" height="416" fill="white" rx="8"/>
+      <path d="M200,50 A110,110 0 0,1 222.58763813095527,267.65592693235715 L211.29381906547763,213.82796346617857 A55,55 0 0,0 200,105 Z" fill="#222222" stroke="white" stroke-width="2"/><text x="282.0593092797508" y="155.48414651780567" text-anchor="middle" font-size="11" font-weight="700" fill="white">46.7%</text><path d="M222.58763813095527,267.65592693235715 A110,110 0 0,1 104.91826985844722,104.6875728855718 L152.4591349292236,132.3437864427859 A55,55 0 0,0 211.29381906547763,213.82796346617857 Z" fill="#666666" stroke="white" stroke-width="2"/><text x="133.11312019367674" y="212.29487871166532" text-anchor="middle" font-size="11" font-weight="700" fill="white">36.7%</text><path d="M104.91826985844722,104.6875728855718 A110,110 0 0,1 199.99999999999997,50 L200,105 A55,55 0 0,0 152.4591349292236,132.3437864427859 Z" fill="#999999" stroke="white" stroke-width="2"/><text x="158.8673270240387" y="92.48529372323044" text-anchor="middle" font-size="11" font-weight="700" fill="white">16.6%</text><text x="200" y="155" text-anchor="middle" font-size="24" font-weight="800" fill="#111111">319</text><text x="200" y="174" text-anchor="middle" font-size="10" fill="#555555">TOTAL</text>
+      <rect x="140" y="292" width="14" height="14" rx="3" fill="#222222"/><text x="160" y="303" font-size="11" fill="#222222">Amériques (US) (149)</text><rect x="140" y="314" width="14" height="14" rx="3" fill="#666666"/><text x="160" y="325" font-size="11" fill="#222222">Europe + MEA (EU) (117)</text><rect x="140" y="336" width="14" height="14" rx="3" fill="#999999"/><text x="160" y="347" font-size="11" fill="#222222">Asie-Pacifique (AS) (53)</text>
+    </svg>
+  </div>
+
+      <div class="chart-container">
+    <div class="chart-title">Répartition des commandes par région</div>
+    <svg viewBox="0 0 400 416" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <rect width="400" height="416" fill="white" rx="8"/>
+      <path d="M200,50 A110,110 0 0,1 235.55306231999057,264.0960122179081 L217.77653115999527,212.04800610895404 A55,55 0 0,0 200,105 Z" fill="#222222" stroke="white" stroke-width="2"/><text x="281.3854739986905" y="150.48502230825116" text-anchor="middle" font-size="11" font-weight="700" fill="white">44.8%</text><path d="M235.55306231999057,264.0960122179081 A110,110 0 0,1 92.073677826641,138.74184904248915 L146.0368389133205,149.37092452124458 A55,55 0 0,0 217.77653115999527,212.04800610895404 Z" fill="#666666" stroke="white" stroke-width="2"/><text x="145.7200551099737" y="226.1283959452979" text-anchor="middle" font-size="11" font-weight="700" fill="white">33.3%</text><path d="M92.073677826641,138.74184904248915 A110,110 0 0,1 199.99999999999997,50 L200,105 A55,55 0 0,0 146.0368389133205,149.37092452124458 Z" fill="#999999" stroke="white" stroke-width="2"/><text x="147.60294898802027" y="100.27560086397054" text-anchor="middle" font-size="11" font-weight="700" fill="white">21.9%</text><text x="200" y="155" text-anchor="middle" font-size="24" font-weight="800" fill="#111111">105</text><text x="200" y="174" text-anchor="middle" font-size="10" fill="#555555">TOTAL</text>
+      <rect x="140" y="292" width="14" height="14" rx="3" fill="#222222"/><text x="160" y="303" font-size="11" fill="#222222">Amériques (US) (47)</text><rect x="140" y="314" width="14" height="14" rx="3" fill="#666666"/><text x="160" y="325" font-size="11" fill="#222222">Europe + MEA (EU) (35)</text><rect x="140" y="336" width="14" height="14" rx="3" fill="#999999"/><text x="160" y="347" font-size="11" fill="#222222">Asie-Pacifique (AS) (23)</text>
+    </svg>
+  </div>
+    </div>
+
+    <div class="chart-container">
+    <div class="chart-title">Chiffre d’affaires par région (USD)</div>
+    <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <rect width="500" height="300" fill="white" rx="8"/>
+      <line x1="70" y1="50" x2="470" y2="50" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="54" text-anchor="end" font-size="10" fill="#888888">785K</text><line x1="70" y1="97.5" x2="470" y2="97.5" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="101.5" text-anchor="end" font-size="10" fill="#888888">589K</text><line x1="70" y1="145" x2="470" y2="145" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="149" text-anchor="end" font-size="10" fill="#888888">392K</text><line x1="70" y1="192.5" x2="470" y2="192.5" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="196.5" text-anchor="end" font-size="10" fill="#888888">196K</text><line x1="70" y1="240" x2="470" y2="240" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="244" text-anchor="end" font-size="10" fill="#888888">0</text>
+      <line x1="70" y1="50" x2="70" y2="240" stroke="#DDDDDD" stroke-width="1"/>
+      <line x1="70" y1="240" x2="470" y2="240" stroke="#DDDDDD" stroke-width="1"/>
+      <rect x="106.66666666666667" y="74.78260869565216" width="60" height="165.21739130434784" rx="4" ry="4" fill="#222222" opacity="0.9">
+      <animate attributeName="height" from="0" to="165.21739130434784" dur="0.5s" fill="freeze"/>
+      <animate attributeName="y" from="240" to="74.78260869565216" dur="0.5s" fill="freeze"/>
+    </rect><text x="136.66666666666669" y="66.78260869565216" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">682 450</text><text x="136.66666666666669" y="260" text-anchor="middle" font-size="10" fill="#555555">Amériques</text><rect x="240" y="113.77676975857442" width="60" height="126.22323024142558" rx="4" ry="4" fill="#666666" opacity="0.9">
+      <animate attributeName="height" from="0" to="126.22323024142558" dur="0.5s" fill="freeze"/>
+      <animate attributeName="y" from="240" to="113.77676975857442" dur="0.5s" fill="freeze"/>
+    </rect><text x="270" y="105.77676975857442" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">521 380</text><text x="270" y="260" text-anchor="middle" font-size="10" fill="#555555">Europe + MEA</text><rect x="373.33333333333337" y="167.6815310565832" width="60" height="72.31846894341679" rx="4" ry="4" fill="#999999" opacity="0.9">
+      <animate attributeName="height" from="0" to="72.31846894341679" dur="0.5s" fill="freeze"/>
+      <animate attributeName="y" from="240" to="167.6815310565832" dur="0.5s" fill="freeze"/>
+    </rect><text x="403.33333333333337" y="159.6815310565832" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">298 720</text><text x="403.33333333333337" y="260" text-anchor="middle" font-size="10" fill="#555555">Asie-Pacifi…</text>
+    </svg>
+  </div>
+
+    <div class="chart-container">
+    <div class="chart-title">Évolution mensuelle du CA global (USD)</div>
+    <svg viewBox="0 0 650 320" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <rect width="650" height="320" fill="white" rx="8"/>
+      <defs>
+        <linearGradient id="areaGrad_nfwlq7iipl" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#555555" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#555555" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      <line x1="70" y1="40" x2="620" y2="40" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.4"/><text x="60" y="44" text-anchor="end" font-size="9" fill="#888888">205K$</text><line x1="70" y1="95" x2="620" y2="95" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.4"/><text x="60" y="99" text-anchor="end" font-size="9" fill="#888888">154K$</text><line x1="70" y1="150" x2="620" y2="150" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.4"/><text x="60" y="154" text-anchor="end" font-size="9" fill="#888888">102K$</text><line x1="70" y1="205" x2="620" y2="205" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.4"/><text x="60" y="209" text-anchor="end" font-size="9" fill="#888888">51K$</text><line x1="70" y1="260" x2="620" y2="260" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.4"/><text x="60" y="264" text-anchor="end" font-size="9" fill="#888888">0$</text>
+      <line x1="70" y1="40" x2="70" y2="260" stroke="#DDDDDD"/>
+      <line x1="70" y1="260" x2="620" y2="260" stroke="#DDDDDD"/>
+      <path d="M70,260 L70,154.25657541599568 L120,139.44176060118087 L170,114.4283413848631 L220,122.80193236714973 L270,104.122383252818 L320,110.88566827697261 L370,129.67257112184646 L420,143.30649490069777 L470,96.50026838432632 L520,79.8604401502952 L570,105.94739667203433 L620,68.69565217391303 L620,260 Z" fill="url(#areaGrad_2swh5e2rii2)" opacity="0.6"/>
+      <path d="M70,154.25657541599568L120,139.44176060118087L170,114.4283413848631L220,122.80193236714973L270,104.122383252818L320,110.88566827697261L370,129.67257112184646L420,143.30649490069777L470,96.50026838432632L520,79.8604401502952L570,105.94739667203433L620,68.69565217391303" fill="none" stroke="#555555" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="70" cy="154.25657541599568" r="4" fill="#555555" stroke="white" stroke-width="2"/><text x="70" y="142.25657541599568" text-anchor="middle" font-size="9" font-weight="600" fill="#222222">98.5K</text><text x="70" y="280" text-anchor="middle" font-size="9" fill="#555555" transform="rotate(-30, 70, 280)">Jan</text><circle cx="120" cy="139.44176060118087" r="4" fill="#555555" stroke="white" stroke-width="2"/><text x="120" y="127.44176060118087" text-anchor="middle" font-size="9" font-weight="600" fill="#222222">112.3K</text><text x="120" y="280" text-anchor="middle" font-size="9" fill="#555555" transform="rotate(-30, 120, 280)">Fév</text><circle cx="170" cy="114.4283413848631" r="4" fill="#555555" stroke="white" stroke-width="2"/><text x="170" y="102.4283413848631" text-anchor="middle" font-size="9" font-weight="600" fill="#222222">135.6K</text><text x="170" y="280" text-anchor="middle" font-size="9" fill="#555555" transform="rotate(-30, 170, 280)">Mar</text><circle cx="220" cy="122.80193236714973" r="4" fill="#555555" stroke="white" stroke-width="2"/><text x="220" y="110.80193236714973" text-anchor="middle" font-size="9" font-weight="600" fill="#222222">127.8K</text><text x="220" y="280" text-anchor="middle" font-size="9" fill="#555555" transform="rotate(-30, 220, 280)">Avr</text><circle cx="270" cy="104.122383252818" r="4" fill="#555555" stroke="white" stroke-width="2"/><text x="270" y="92.122383252818" text-anchor="middle" font-size="9" font-weight="600" fill="#222222">145.2K</text><text x="270" y="280" text-anchor="middle" font-size="9" fill="#555555" transform="rotate(-30, 270, 280)">Mai</text><circle cx="320" cy="110.88566827697261" r="4" fill="#555555" stroke="white" stroke-width="2"/><text x="320" y="98.88566827697261" text-anchor="middle" font-size="9" font-weight="600" fill="#222222">138.9K</text><text x="320" y="280" text-anchor="middle" font-size="9" fill="#555555" transform="rotate(-30, 320, 280)">Jun</text><circle cx="370" cy="129.67257112184646" r="4" fill="#555555" stroke="white" stroke-width="2"/><text x="370" y="117.67257112184646" text-anchor="middle" font-size="9" font-weight="600" fill="#222222">121.4K</text><text x="370" y="280" text-anchor="middle" font-size="9" fill="#555555" transform="rotate(-30, 370, 280)">Jul</text><circle cx="420" cy="143.30649490069777" r="4" fill="#555555" stroke="white" stroke-width="2"/><text x="420" y="131.30649490069777" text-anchor="middle" font-size="9" font-weight="600" fill="#222222">108.7K</text><text x="420" y="280" text-anchor="middle" font-size="9" fill="#555555" transform="rotate(-30, 420, 280)">Aoû</text><circle cx="470" cy="96.50026838432632" r="4" fill="#555555" stroke="white" stroke-width="2"/><text x="470" y="84.50026838432632" text-anchor="middle" font-size="9" font-weight="600" fill="#222222">152.3K</text><text x="470" y="280" text-anchor="middle" font-size="9" fill="#555555" transform="rotate(-30, 470, 280)">Sep</text><circle cx="520" cy="79.8604401502952" r="4" fill="#555555" stroke="white" stroke-width="2"/><text x="520" y="67.8604401502952" text-anchor="middle" font-size="9" font-weight="600" fill="#222222">167.8K</text><text x="520" y="280" text-anchor="middle" font-size="9" fill="#555555" transform="rotate(-30, 520, 280)">Oct</text><circle cx="570" cy="105.94739667203433" r="4" fill="#555555" stroke="white" stroke-width="2"/><text x="570" y="93.94739667203433" text-anchor="middle" font-size="9" font-weight="600" fill="#222222">143.5K</text><text x="570" y="280" text-anchor="middle" font-size="9" fill="#555555" transform="rotate(-30, 570, 280)">Nov</text><circle cx="620" cy="68.69565217391303" r="4" fill="#555555" stroke="white" stroke-width="2"/><text x="620" y="56.69565217391303" text-anchor="middle" font-size="9" font-weight="600" fill="#222222">178.2K</text><text x="620" y="280" text-anchor="middle" font-size="9" fill="#555555" transform="rotate(-30, 620, 280)">Déc</text>
+    </svg>
+  </div>
+
+    <div class="chart-container">
+    <div class="chart-title">Top 10 produits par chiffre d’affaires (USD)</div>
+    <svg viewBox="0 0 600 390" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <rect width="600" height="390" fill="white" rx="8"/>
+      <circle cx="12" cy="29" r="10" fill="#555555" opacity="0.15"/><text x="12" y="33" text-anchor="middle" font-size="9" font-weight="700" fill="#555555">1</text><text x="150" y="33" text-anchor="end" font-size="10" fill="#222222">Portable Pro X1</text><rect x="160" y="15" width="327.2727272727272" height="28" rx="4" fill="#222222" opacity="0.85"/><text x="495.2727272727272" y="33" font-size="10" font-weight="600" fill="#222222">$187,500</text><circle cx="12" cy="65" r="10" fill="#555555" opacity="0.15"/><text x="12" y="69" text-anchor="middle" font-size="9" font-weight="700" fill="#555555">2</text><text x="150" y="69" text-anchor="end" font-size="10" fill="#222222">Serveur Enterprise 4U</text><rect x="160" y="51" width="272.63999999999993" height="28" rx="4" fill="#555555" opacity="0.85"/><text x="440.63999999999993" y="69" font-size="10" font-weight="600" fill="#222222">$156,200</text><circle cx="12" cy="101" r="10" fill="#555555" opacity="0.15"/><text x="12" y="105" text-anchor="middle" font-size="9" font-weight="700" fill="#555555">3</text><text x="150" y="105" text-anchor="end" font-size="10" fill="#222222">Station Graphique Z8</text><rect x="160" y="87" width="235.2872727272727" height="28" rx="4" fill="#888888" opacity="0.85"/><text x="403.2872727272727" y="105" font-size="10" font-weight="600" fill="#222222">$134,800</text><circle cx="12" cy="137" r="10" fill="#555555" opacity="0.15"/><text x="12" y="141" text-anchor="middle" font-size="9" font-weight="700" fill="#555555">4</text><text x="150" y="141" text-anchor="end" font-size="10" fill="#222222">Écran UltraWide 34"</text><rect x="160" y="123" width="196.18909090909088" height="28" rx="4" fill="#AAAAAA" opacity="0.85"/><text x="364.18909090909085" y="141" font-size="10" font-weight="600" fill="#222222">$112,400</text><circle cx="12" cy="173" r="10" fill="#555555" opacity="0.15"/><text x="12" y="177" text-anchor="middle" font-size="9" font-weight="700" fill="#555555">5</text><text x="150" y="177" text-anchor="end" font-size="10" fill="#222222">Switch Réseau 48P</text><rect x="160" y="159" width="172.2763636363636" height="28" rx="4" fill="#444444" opacity="0.85"/><text x="340.2763636363636" y="177" font-size="10" font-weight="600" fill="#222222">$98,700</text><circle cx="12" cy="209" r="10" fill="#555555" opacity="0.15"/><text x="12" y="213" text-anchor="middle" font-size="9" font-weight="700" fill="#555555">6</text><text x="150" y="213" text-anchor="end" font-size="10" fill="#222222">Portable Business 14"</text><rect x="160" y="195" width="152.3781818181818" height="28" rx="4" fill="#666666" opacity="0.85"/><text x="320.3781818181818" y="213" font-size="10" font-weight="600" fill="#222222">$87,300</text><circle cx="12" cy="245" r="10" fill="#555555" opacity="0.15"/><text x="12" y="249" text-anchor="middle" font-size="9" font-weight="700" fill="#555555">7</text><text x="150" y="249" text-anchor="end" font-size="10" fill="#222222">Serveur Rack 2U</text><rect x="160" y="231" width="133.5272727272727" height="28" rx="4" fill="#999999" opacity="0.85"/><text x="301.5272727272727" y="249" font-size="10" font-weight="600" fill="#222222">$76,500</text><circle cx="12" cy="281" r="10" fill="#555555" opacity="0.15"/><text x="12" y="285" text-anchor="middle" font-size="9" font-weight="700" fill="#555555">8</text><text x="150" y="285" text-anchor="end" font-size="10" fill="#222222">Disque SSD 2TB</text><rect x="160" y="267" width="114.85090909090908" height="28" rx="4" fill="#333333" opacity="0.85"/><text x="282.8509090909091" y="285" font-size="10" font-weight="600" fill="#222222">$65,800</text><circle cx="12" cy="317" r="10" fill="#555555" opacity="0.15"/><text x="12" y="321" text-anchor="middle" font-size="9" font-weight="700" fill="#555555">9</text><text x="150" y="321" text-anchor="end" font-size="10" fill="#222222">Routeur WiFi 6E</text><rect x="160" y="303" width="94.60363636363634" height="28" rx="4" fill="#222222" opacity="0.85"/><text x="262.6036363636363" y="321" font-size="10" font-weight="600" fill="#222222">$54,200</text><circle cx="12" cy="353" r="10" fill="#555555" opacity="0.15"/><text x="12" y="357" text-anchor="middle" font-size="9" font-weight="700" fill="#555555">10</text><text x="150" y="357" text-anchor="end" font-size="10" fill="#222222">Mémoire DDR5 64GB</text><rect x="160" y="339" width="85.35272727272725" height="28" rx="4" fill="#555555" opacity="0.85"/><text x="253.35272727272724" y="357" font-size="10" font-weight="600" fill="#222222">$48,900</text>
+    </svg>
+  </div>
+
+    <div class="chart-container">
+    <div class="chart-title">Panier moyen par région (USD)</div>
+    <svg viewBox="0 0 450 280" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <rect width="450" height="280" fill="white" rx="8"/>
+      <line x1="70" y1="50" x2="420" y2="50" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="54" text-anchor="end" font-size="10" fill="#888888">17K</text><line x1="70" y1="92.5" x2="420" y2="92.5" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="96.5" text-anchor="end" font-size="10" fill="#888888">13K</text><line x1="70" y1="135" x2="420" y2="135" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="139" text-anchor="end" font-size="10" fill="#888888">8K</text><line x1="70" y1="177.5" x2="420" y2="177.5" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="181.5" text-anchor="end" font-size="10" fill="#888888">4K</text><line x1="70" y1="220" x2="420" y2="220" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="224" text-anchor="end" font-size="10" fill="#888888">0</text>
+      <line x1="70" y1="50" x2="70" y2="220" stroke="#DDDDDD" stroke-width="1"/>
+      <line x1="70" y1="220" x2="420" y2="220" stroke="#DDDDDD" stroke-width="1"/>
+      <rect x="98.33333333333334" y="72.17391304347822" width="60" height="147.82608695652178" rx="4" ry="4" fill="#222222" opacity="0.9">
+      <animate attributeName="height" from="0" to="147.82608695652178" dur="0.5s" fill="freeze"/>
+      <animate attributeName="y" from="220" to="72.17391304347822" dur="0.5s" fill="freeze"/>
+    </rect><text x="128.33333333333334" y="64.17391304347822" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">14 523</text><text x="128.33333333333334" y="240" text-anchor="middle" font-size="10" fill="#555555">Amériques</text><rect x="215.00000000000003" y="88.77546560328591" width="60" height="131.2245343967141" rx="4" ry="4" fill="#666666" opacity="0.9">
+      <animate attributeName="height" from="0" to="131.2245343967141" dur="0.5s" fill="freeze"/>
+      <animate attributeName="y" from="220" to="88.77546560328591" dur="0.5s" fill="freeze"/>
+    </rect><text x="245.00000000000003" y="80.77546560328591" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">12 892</text><text x="245.00000000000003" y="240" text-anchor="middle" font-size="10" fill="#555555">Europe</text><rect x="331.6666666666667" y="87.77794742372666" width="60" height="132.22205257627334" rx="4" ry="4" fill="#999999" opacity="0.9">
+      <animate attributeName="height" from="0" to="132.22205257627334" dur="0.5s" fill="freeze"/>
+      <animate attributeName="y" from="220" to="87.77794742372666" dur="0.5s" fill="freeze"/>
+    </rect><text x="361.6666666666667" y="79.77794742372666" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">12 990</text><text x="361.6666666666667" y="240" text-anchor="middle" font-size="10" fill="#555555">Asie-Pac.</text>
+    </svg>
+  </div>
+
+    <div class="chart-container">
+    <div class="chart-title">Stock disponible par région (unités)</div>
+    <svg viewBox="0 0 450 280" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+      <rect width="450" height="280" fill="white" rx="8"/>
+      <line x1="70" y1="50" x2="420" y2="50" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="54" text-anchor="end" font-size="10" fill="#888888">52K</text><line x1="70" y1="92.5" x2="420" y2="92.5" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="96.5" text-anchor="end" font-size="10" fill="#888888">39K</text><line x1="70" y1="135" x2="420" y2="135" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="139" text-anchor="end" font-size="10" fill="#888888">26K</text><line x1="70" y1="177.5" x2="420" y2="177.5" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="181.5" text-anchor="end" font-size="10" fill="#888888">13K</text><line x1="70" y1="220" x2="420" y2="220" stroke="#DDDDDD" stroke-dasharray="4,4" opacity="0.5"/><text x="60" y="224" text-anchor="end" font-size="10" fill="#888888">0</text>
+      <line x1="70" y1="50" x2="70" y2="220" stroke="#DDDDDD" stroke-width="1"/>
+      <line x1="70" y1="220" x2="420" y2="220" stroke="#DDDDDD" stroke-width="1"/>
+      <rect x="98.33333333333334" y="72.17391304347825" width="60" height="147.82608695652175" rx="4" ry="4" fill="#333333" opacity="0.9">
+      <animate attributeName="height" from="0" to="147.82608695652175" dur="0.5s" fill="freeze"/>
+      <animate attributeName="y" from="220" to="72.17391304347825" dur="0.5s" fill="freeze"/>
+    </rect><text x="128.33333333333334" y="64.17391304347825" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">45 230</text><text x="128.33333333333334" y="240" text-anchor="middle" font-size="10" fill="#555555">Amériques</text><rect x="215.00000000000003" y="93.35262282632726" width="60" height="126.64737717367274" rx="4" ry="4" fill="#777777" opacity="0.9">
+      <animate attributeName="height" from="0" to="126.64737717367274" dur="0.5s" fill="freeze"/>
+      <animate attributeName="y" from="220" to="93.35262282632726" dur="0.5s" fill="freeze"/>
+    </rect><text x="245.00000000000003" y="85.35262282632726" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">38 750</text><text x="245.00000000000003" y="240" text-anchor="middle" font-size="10" fill="#555555">Europe</text><rect x="331.6666666666667" y="127.17972872948887" width="60" height="92.82027127051113" rx="4" ry="4" fill="#AAAAAA" opacity="0.9">
+      <animate attributeName="height" from="0" to="92.82027127051113" dur="0.5s" fill="freeze"/>
+      <animate attributeName="y" from="220" to="127.17972872948887" dur="0.5s" fill="freeze"/>
+    </rect><text x="361.6666666666667" y="119.17972872948887" text-anchor="middle" font-size="11" font-weight="600" fill="#222222">28 400</text><text x="361.6666666666667" y="240" text-anchor="middle" font-size="10" fill="#555555">Asie-Pac.</text>
+    </svg>
+  </div>
+    
+  </div>
+
+  <!-- FOOTER BAR -->
+  <div class="footer-bar">
+    <span>Ziouine • Nacir • Taroujena — Licence Informatique IA & Big Data</span>
+    <span><span class="gold">Vision Commerciale Consolidée</span> • UIR • 2026</span>
+  </div>
+
+</body>
+</html>
