@@ -50,7 +50,7 @@ All three projects run end to end on Oracle 23ai Free: 33 SQL scripts execute wi
 | Schemas | Oracle Sample Schemas (OE, HR, SH) |
 | Fragmentation | Horizontal partitioning by region; vertical masking via views |
 | Federation | DB links (read-only user `OE_RO` in mini-project 1; PUBLIC links as SYSTEM in the final project, listed as a limitation in the report) |
-| Reporting | Mamounia-themed PDF generator (Pandoc + Playwright) |
+| Reporting | PDF generator (Pandoc + Playwright) |
 
 ## Validation evidence
 
@@ -60,6 +60,16 @@ All three projects run end to end on Oracle 23ai Free: 33 SQL scripts execute wi
 
 Execution logs are not published; figures come from the reports in `projects/*/rapport/`.
 
+## Browse the SQL
+
+- [`projects/mini-projet-1/scripts/`](projects/mini-projet-1/scripts/)
+- [`projects/mini-projet-2/scripts/`](projects/mini-projet-2/scripts/)
+- [`projects/projet-final/scripts/`](projects/projet-final/scripts/)
+
+Good entry points: [`03-fragmentation-oe.sql`](projects/projet-final/scripts/03-fragmentation-oe.sql), [`07-materialized-views.sql`](projects/projet-final/scripts/07-materialized-views.sql), [`08-scheduler-jobs.sql`](projects/projet-final/scripts/08-scheduler-jobs.sql), [`12-tests-validation.sql`](projects/projet-final/scripts/12-tests-validation.sql).
+
+Passwords such as `Welcome1` are throwaway values for a local container.
+
 ## Layout
 
 Reports are in French, sources in `projects/*/rapport/*.md`.
@@ -68,15 +78,15 @@ Reports are in French, sources in `projects/*/rapport/*.md`.
 projects/
 ├── mini-projet-1/
 │   ├── scripts/        9 SQL files (00..08): provisioning, fragmentation, views, tests
-│   └── rapport/        rapport-mini-projet-1.md + .html (911 lines)
+│   └── rapport/        rapport-mini-projet-1.md + .html
 ├── mini-projet-2/
 │   ├── scripts/        10 SQL files (00..09): HR hybrid fragmentation + masking
-│   └── rapport/        rapport-mini-projet-2.md + .html (488 lines)
+│   └── rapport/        rapport-mini-projet-2.md + .html
 ├── projet-final/
 │   ├── scripts/        14 SQL files (00..13): consolidation, DB links, MVs, jobs
 │   └── rapport/        rapport-projet-final.md + .html
 ├── pdf-generator/      Markdown → Pandoc → Playwright → styled PDF pipeline
-└── slides_pretty/      Defense slides (Mamounia navy+gold)
+└── slides_pretty/      Defense slides
 ```
 
 ## Reproducing
@@ -87,7 +97,7 @@ docker pull gvenzl/oracle-free:23-slim-faststart
 
 # 2. Spin up CDB + 3 PDBs (see scripts in each project)
 cd projects/mini-projet-1/scripts
-sqlplus / as sysdba @00-setup.sql
+sqlplus / as sysdba @00-preparation.sql
 # ... (full sequence in each project's scripts/)
 
 # 3. Run each project's scripts top-to-bottom and capture logs
