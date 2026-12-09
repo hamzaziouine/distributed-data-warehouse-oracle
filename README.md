@@ -62,20 +62,21 @@ Real execution logs preserved in `captured-outputs/{mp1,mp2,final}/` (not commit
 
 ## Layout
 
+Reports are in French, sources in `projects/*/rapport/*.md`.
+
 ```
 projects/
 ├── mini-projet-1/
 │   ├── scripts/        9 SQL files (00..08): provisioning, fragmentation, views, tests
-│   └── rapport/        rapport-mini-projet-1.md + .pdf (911 lines)
+│   └── rapport/        rapport-mini-projet-1.md + .html (911 lines)
 ├── mini-projet-2/
 │   ├── scripts/        10 SQL files (00..09): HR hybrid fragmentation + masking
-│   └── rapport/        rapport-mini-projet-2.md + .pdf (488 lines)
+│   └── rapport/        rapport-mini-projet-2.md + .html (488 lines)
 ├── projet-final/
 │   ├── scripts/        14 SQL files (00..13): consolidation, DB links, MVs, jobs
-│   └── rapport/        rapport-projet-final.md + .pdf
+│   └── rapport/        rapport-projet-final.md + .html
 ├── pdf-generator/      Markdown → Pandoc → Playwright → styled PDF pipeline
-├── slides_pretty/      Defense slides (Mamounia navy+gold)
-└── cours/              Course materials (Oracle installers gitignored)
+└── slides_pretty/      Defense slides (Mamounia navy+gold)
 ```
 
 ## Reproducing
