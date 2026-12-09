@@ -107,5 +107,7 @@ cd projects/pdf-generator && node generate_pretty.js all
 
 ## Context
 
-Academic project — UIR ESIN 4A, Cloud Data Warehousing (Pr. Riad Solh). Submitted 2026-05-17, defended 2026-05-20.
+Academic project — UIR ESIN 4A, Cloud Data Warehousing. Submitted 2026-05-17, defended 2026-05-20.
 Team: Ziouine, Nacir, Taroujena.
+
+Code is MIT licensed. Reports and slides remain the team's.
