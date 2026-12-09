@@ -2,7 +2,7 @@
 
 A three-phase enterprise data-warehouse build targeting **3 isolated PDBs** (Pluggable Databases) federated through a central consolidation layer, using Oracle 23ai Free running in Docker.
 
-All three projects pass end-to-end with real data: **33/33 SQL scripts PASS**, 918,843 enriched sales rows consolidated, no fabricated numbers.
+All three projects run end to end on Oracle 23ai Free: 33 SQL scripts execute without ORA- errors. The final validation script reports 16 PASS / 7 FAIL; each FAIL is traced to the sample data in the report (for example one employee with no department).
 
 ## What's inside
 
@@ -10,7 +10,7 @@ All three projects pass end-to-end with real data: **33/33 SQL scripts PASS**, 9
 |---|---|---|---|
 | **Mini-Projet 1** | Horizontal fragmentation of OE schema by `country_region_id` (Americas / EMEA / APAC) across 3 PDBs | 9 SQL | 317 customers, $3.67M Americas CA |
 | **Mini-Projet 2** | Hybrid horizontal + vertical fragmentation of HR schema, with salary masking in non-headquarters PDBs | 10 SQL | 107 employees (71 AMER / 36 EMEA / 0 APAC) |
-| **Projet Final** | Consolidation: OE + HR + SH data unified into `DW_CENTRAL` via DB links, 5 SH analytic views, scheduler jobs, optimization indexes | 14 SQL | 918,843 `GLOBAL_SALES_ENRICHED` rows |
+| **Projet Final** | Consolidation: OE + HR + SH data unified into `DW_CENTRAL` via DB links, 6 SH analytic views, scheduler jobs, optimization indexes | 14 SQL | 918,843 `GLOBAL_SALES_ENRICHED` rows |
 
 ## Architecture
 
@@ -34,7 +34,7 @@ All three projects pass end-to-end with real data: **33/33 SQL scripts PASS**, 9
                     ┌──────────────────────────────┐
                     │      DW_CENTRAL              │
                     │  • Consolidated facts        │
-                    │  • SH analytic views (×5)    │
+                    │  • SH analytic views (×6)    │
                     │  • Materialized views        │
                     │  • Scheduler jobs            │
                     │  • Optimization indexes      │
@@ -49,16 +49,16 @@ All three projects pass end-to-end with real data: **33/33 SQL scripts PASS**, 9
 | Runtime | Docker (`gvenzl/oracle-free:23-slim-faststart`) |
 | Schemas | Oracle Sample Schemas (OE, HR, SH) |
 | Fragmentation | Horizontal partitioning by region; vertical masking via views |
-| Federation | Public DB links (read-only credentials) |
+| Federation | DB links (read-only user `OE_RO` in mini-project 1; PUBLIC links as SYSTEM in the final project, listed as a limitation in the report) |
 | Reporting | Mamounia-themed PDF generator (Pandoc + Playwright) |
 
 ## Validation evidence
 
 - **Mini-Projet 1**: `GLOBAL_CUSTOMERS = 317` (184 US / 75 EU / 58 AS / 2 TH unmapped). Americas CA = $3,668,054.70.
-- **Mini-Projet 2**: `HR_CENTRAL.EMPLOYEES_GLOBAL = 107` (matches source). `SALARY` masked in PDB2/PDB3 via column-level views.
+- **Mini-Projet 2**: 107 source employees, 106 in `EMPLOYEES_GLOBAL` (employee #178 has no department). `SALARY` masked in PDB2/PDB3 via column-level views.
 - **Projet Final**: `GLOBAL_SALES_ENRICHED = 918,843` rows. All 6 SH analytic views built. All KPIs computed. Scheduler jobs registered. Optimization indexes created.
 
-Real execution logs preserved in `captured-outputs/{mp1,mp2,final}/` (not committed, see project memory).
+Execution logs are not published; figures come from the reports in `projects/*/rapport/`.
 
 ## Layout
 
