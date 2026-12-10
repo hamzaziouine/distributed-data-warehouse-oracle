@@ -159,7 +159,7 @@ date: "Mai 2026 - UIR ESIN 4A"
   <div class="choice-card"><div class="choice-icon">⚠</div><div class="choice-title">SELECT ANY TABLE accordé</div><div class="choice-body">10 utilisateurs sur 12 ont SELECT ANY TABLE — rompt le principe du moindre privilège. Roadmap §9.4 : liens privés par utilisateur, comptes lecteurs scopés.</div></div>
 </div>
 
-# Slide 9 : Résultats — 33/33 scripts PASS
+# Slide 9 : Résultats — 33 scripts sans erreur ORA, tests 16 PASS / 7 FAIL
 
 <div class="results-grid">
 <div class="metric-block">

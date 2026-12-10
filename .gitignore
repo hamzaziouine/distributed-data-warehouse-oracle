@@ -10,7 +10,6 @@ projects/cours/**/*.dmg
 
 # Logs
 *.log
-.omc/
 
 # Python
 __pycache__/
