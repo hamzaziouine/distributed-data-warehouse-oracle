@@ -1462,7 +1462,7 @@ function buildRapportHTML(md) {
   return `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8">
 <base href="${baseHref}">
-<title>Rapport — Big Data Technologies</title>
+<title>Rapport — Cloud Data Warehousing</title>
 <style>${rapportCSS()}</style>
 </head><body>
 
@@ -1526,7 +1526,7 @@ function buildSlidesHTML(md) {
 
   return `<!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8">
-<title>Slides — Soutenance Big Data</title>
+<title>Slides — Soutenance Cloud Data Warehousing</title>
 <style>${slidesCSS()}</style>
 </head><body>
 
