@@ -1470,17 +1470,16 @@ function buildRapportHTML(md) {
     <div class="cover-top-bar"></div>
     <div class="cover-body">
       <div class="cover-uni">Université Internationale de Rabat</div>
-      <div class="cover-label">Mini-Projet — Big Data Technologies</div>
+      <div class="cover-label">Mini-Projet — Cloud Data Warehousing</div>
       <h1 class="cover-title">${TITLE}</h1>
       <div class="cover-rule"></div>
-      <div class="cover-subtitle">Hortonworks Data Platform 3.0 · Apache Hive · Apache Spark MLlib · Apache Zeppelin</div>
+      <div class="cover-subtitle">Oracle 23ai Free · Pluggable Databases · fragmentation et consolidation</div>
       <table class="cover-table">
         <tr><td class="label">Equipe</td><td>${TEAM.map(t => t.name).join('<br>')}</td></tr>
         <tr><td class="label">Filière</td><td>Génie Informatique — Spécialité IA &amp; Big Data</td></tr>
-        <tr><td class="label">Module</td><td>Big Data Technologies (S8 — ESIN 4A)</td></tr>
-        <tr><td class="label">Professeurs</td><td>${PROFS}</td></tr>
+        <tr><td class="label">Module</td><td>${PROFS} (S8)</td></tr>
         <tr><td class="label">Établissement</td><td>Université Internationale de Rabat</td></tr>
-        <tr><td class="label">Dataset</td><td>ASHRAE Great Energy Predictor III (Kaggle 2019)</td></tr>
+        <tr><td class="label">Données</td><td>Schémas d'exemple Oracle (OE, HR)</td></tr>
         <tr><td class="label">Année universitaire</td><td>2025 — 2026</td></tr>
       </table>
     </div>
